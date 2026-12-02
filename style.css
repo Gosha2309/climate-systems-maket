@@ -67,6 +67,8 @@ html:not(.js) .loader { display: none; }
 @keyframes run-x { 0% { transform: scaleX(0); transform-origin: left; } 18% { transform: scaleX(1); transform-origin: left; } 18.01%, 34% { transform: scaleX(1); transform-origin: right; } 52%, 100% { transform: scaleX(0); transform-origin: right; } }
 @keyframes run-y { 0% { transform: scaleY(0); transform-origin: top; } 18% { transform: scaleY(1); transform-origin: top; } 18.01%, 34% { transform: scaleY(1); transform-origin: bottom; } 52%, 100% { transform: scaleY(0); transform-origin: bottom; } }
 @media (max-width: 640px) { .run { inset: 8px; } }
+.hero .run { top: 96px; } /* the transparent header sits over the hero: the frame starts below it */
+@media (max-width: 900px) { .hero .run { top: 76px; } }
 
 /* header: transparent over the dark hero, white once scrolled */
 .top { position: fixed; top: 0; left: 0; right: 0; z-index: 20; color: #fff; background: linear-gradient(rgba(18,19,20,.85), rgba(18,19,20,0)); transition: background .35s, color .35s, box-shadow .35s; }

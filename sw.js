@@ -1,5 +1,5 @@
-// Every file of the mockup is cached on the first visit; afterwards it opens with no internet.
-const CACHE = 'cs-94bb18d1f4';
+// Every file of the mockup is cached on the first visit; online it always loads the newest version, offline the saved one.
+const CACHE = 'cs-982985db47';
 const FILES = [
   "./",
   "app.js",
@@ -20,12 +20,15 @@ const FILES = [
   "img/cooling.webp",
   "img/crane.webp",
   "img/edeldorf.webp",
+  "img/heatpump.webp",
   "img/icon.png",
+  "img/lift.webp",
   "img/logo-white.svg",
   "img/logo.svg",
   "img/mark.svg",
   "img/novus.webp",
   "img/office.webp",
+  "img/plant-room.webp",
   "img/retroville.webp",
   "img/seminar.webp",
   "img/sto.webp",
@@ -44,5 +47,10 @@ self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
-  e.respondWith(caches.match(e.request, { ignoreSearch: true }).then(hit => hit || fetch(e.request)));
+  // online: always the newest version (and refresh the copy); offline: the saved copy
+  const net = Promise.race([fetch(e.request, { cache: 'no-cache' }), new Promise((_, no) => setTimeout(no, 4000))]);
+  e.respondWith(net.then(r => {
+    if (r.ok) { const copy = r.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); }
+    return r;
+  }).catch(() => caches.match(e.request, { ignoreSearch: true })));
 });
