@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Об'єкти — Climate Systems</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="style.css?v=9">
+<script>
+  // motion classes only when motion is allowed; if the script never arrives, the page shows as is
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.documentElement.classList.add('js');
+    setTimeout(() => { if (!window.gsap) document.documentElement.classList.remove('js'); }, 2500);
+  }
+</script>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="img/icon.png">
+<meta name="theme-color" content="#121314">
+<meta name="apple-mobile-web-app-capable" content="yes">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html"><img class="lw" src="img/logo-white.svg" alt="Climate Systems"><img class="lc" src="img/logo.svg" alt=""></a>
+    <nav class="nav">
+      <a href="index.html">Головна</a>
+      <a href="objects.html" aria-current="page">Об'єкти</a>
+      <a href="company.html">Компанія</a>
+      <a href="contacts.html">Контакти</a>
+    </nav>
+    <a class="tel" href="contacts.html">+38 0XX XXX XX XX</a>
+    <button class="menu" aria-label="Меню" aria-expanded="false"><i></i></button>
+  </div>
+</header>
+
+<main>
+<section class="page-head">
+  <div class="wrap">
+    <span class="caps">Портфоліо</span>
+    <h1>Об'єкти</h1>
+    <p class="lead">Офіси, ТРЦ, склади, житлові комплекси. У кожного — що ми робили й які системи встановили.</p>
+  </div>
+</section>
+<section style="padding-top:0;border:0">
+  <div class="wrap">
+    <div class="filter">
+      <button data-f="all" aria-pressed="true">Усі</button>
+      <button data-f="office" aria-pressed="false">Офіси</button>
+      <button data-f="tech" aria-pressed="false">Технічні приміщення</button>
+      <button data-f="retail" aria-pressed="false">ТРЦ і ритейл</button>
+      <button data-f="zhk" aria-pressed="false">ЖК</button>
+      <button data-f="cafe" aria-pressed="false">Ресторани й кафе</button>
+    </div>
+    <div class="objs">
+      <a class="obj" data-type="zhk" href="object.html"><div class="pic"><img src="img/whitelines.webp" alt=""></div><h3>ЖК White Lines</h3><p>Житловий комплекс · Київ</p></a>
+      <a class="obj" data-type="retail" href="object.html"><div class="pic ph">Фото: Ретровіль</div><h3>Ретровіль</h3><p>ТРЦ · Київ</p></a>
+      <a class="obj" data-type="retail" href="object.html"><div class="pic ph">Фото: Novus</div><h3>Novus</h3><p>Ритейл · Київ</p></a>
+      <a class="obj" data-type="retail" href="object.html"><div class="pic ph">Фото: АТБ на Нижньому Валу</div><h3>АТБ на Нижньому Валу</h3><p>Ритейл · Київ</p></a>
+      <a class="obj" data-type="other" href="object.html"><div class="pic ph">Фото: Едельдорф</div><h3>Едельдорф</h3><p>Тип уточнити · Київ</p></a>
+      <a class="obj" data-type="cafe" href="object.html"><div class="pic ph">Фото: Very Well Cafe</div><h3>Very Well Cafe</h3><p>Кафе · Київ</p></a>
+      <a class="obj" data-type="tech" href="object.html"><div class="pic"><img src="img/warehouse.webp" alt=""></div><h3>Склад (назву уточнити)</h3><p>Технічні приміщення · Київ</p></a>
+      <a class="obj" data-type="tech" href="object.html"><div class="pic"><img src="img/sto.webp" alt=""></div><h3>СТО (назву уточнити)</h3><p>Технічні приміщення · Київ</p></a>
+      <a class="obj" data-type="office" href="object.html"><div class="pic ph">Фото: Бізнес-центр (приклад)</div><h3>Бізнес-центр (приклад)</h3><p>Офіси · Київ</p></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div><img src="img/logo-white.svg" alt="Climate Systems"><p>Київ, вул. Шолуденка, 1А</p></div>
+    <div><a href="objects.html">Об'єкти</a><a href="company.html">Компанія</a><a href="contacts.html">Контакти</a></div>
+    <div><a href="https://www.instagram.com/climate_systems/">Instagram</a><a href="mailto:office@climatesystems.ua">office@climatesystems.ua</a></div>
+    <p class="legal">© 2007–2026 Climate Systems. Найкращі кліматичні рішення.</p>
+  </div>
+</footer>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="app.js?v=9"></script>
+<script>if ('serviceWorker' in navigator && isSecureContext) navigator.serviceWorker.register('sw.js');</script>
+</body>
+</html>
