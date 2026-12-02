@@ -1,5 +1,5 @@
 // Every file of the mockup is cached on the first visit; online it always loads the newest version, offline the saved one.
-const CACHE = 'cs-982985db47';
+const CACHE = 'cs-09802a5b93';
 const FILES = [
   "./",
   "app.js",
