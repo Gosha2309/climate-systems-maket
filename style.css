@@ -455,3 +455,16 @@ section { padding: clamp(80px, 11vw, 160px) 0; position: relative; }
   .objects .card .pic:has(img) { width: min(70vh, 800px); }
   .rail .end { aspect-ratio: auto; height: min(46vh, 520px); }
 }
+
+/* ---------- moving details: progress line, magnetic buttons, services band ---------- */
+.prog { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 30; pointer-events: none; transform: scaleX(0); transform-origin: left;
+  background: linear-gradient(90deg, var(--red), var(--blue)); }
+.mag { transform: translate(var(--mx, 0px), var(--my, 0px)); transition: transform .5s cubic-bezier(.3, 1.6, .5, 1), color .3s; }
+.btn.mag:hover { transform: translate(var(--mx, 0px), calc(var(--my, 0px) - 4px)); transition: transform .15s ease-out, color .3s; }
+.band { background: var(--night); color: #fff; overflow: hidden; padding: clamp(18px, 2.4vw, 32px) 0; border-top: 1px solid rgba(255,255,255,.08); }
+.band .row { display: flex; width: max-content; animation: run 46s linear infinite; }
+.band span { font-size: clamp(28px, 4vw, 60px); font-weight: 800; letter-spacing: -.03em; white-space: nowrap; display: inline-flex; align-items: center; }
+.band span:nth-child(2n) { color: transparent; -webkit-text-stroke: 1.2px rgba(255,255,255,.75); }
+.band span::after { content: ""; width: .32em; height: .32em; border-radius: 50%; background: var(--red); margin: 0 clamp(24px, 3vw, 48px); flex: none; }
+.band span:nth-child(2n)::after { background: var(--blue); }
+@media (prefers-reduced-motion: reduce) { .band .row { animation: none; } .mag { transform: none; } }

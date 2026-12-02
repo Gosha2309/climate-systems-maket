@@ -1,5 +1,5 @@
 // Every file of the mockup is cached on the first visit; afterwards it opens with no internet.
-const CACHE = 'cs-50aca53a10';
+const CACHE = 'cs-19c606f639';
 const FILES = [
   "./",
   "app.js",

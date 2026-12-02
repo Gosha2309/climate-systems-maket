@@ -33,8 +33,33 @@ setTop();
 addEventListener('scroll', setTop, { passive: true });
 
 document.querySelectorAll('[data-since]').forEach(el => {
-  el.textContent = new Date().getFullYear() - Number(el.dataset.since);
+  el.textContent = el.dataset.count = new Date().getFullYear() - Number(el.dataset.since);
 });
+
+// Thin red-to-blue line at the top fills as the page scrolls
+const prog = document.createElement('div');
+prog.className = 'prog'; prog.setAttribute('aria-hidden', 'true');
+document.body.append(prog);
+const setProg = () => {
+  const max = document.documentElement.scrollHeight - innerHeight;
+  prog.style.transform = `scaleX(${max > 0 ? Math.min(1, scrollY / max) : 0})`;
+};
+setProg();
+addEventListener('scroll', setProg, { passive: true });
+addEventListener('resize', setProg);
+
+// Buttons lean towards the cursor and spring back
+if (matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.querySelectorAll('.btn, .more, .c-call').forEach(b => {
+    b.classList.add('mag');
+    b.addEventListener('pointermove', e => {
+      const r = b.getBoundingClientRect();
+      b.style.setProperty('--mx', ((e.clientX - r.left) / r.width - .5) * 18 + 'px');
+      b.style.setProperty('--my', ((e.clientY - r.top) / r.height - .5) * 14 + 'px');
+    });
+    b.addEventListener('pointerleave', () => { b.style.setProperty('--mx', '0px'); b.style.setProperty('--my', '0px'); });
+  });
+}
 
 const buttons = document.querySelectorAll('.filter button');
 buttons.forEach(b => b.addEventListener('click', () => {
@@ -193,13 +218,25 @@ if (window.gsap && window.ScrollTrigger && document.documentElement.classList.co
     onEnter: els => gsap.to(els, { opacity: 1, y: 0, duration: .9, stagger: .08, ease: 'power3.out' })
   });
 
-  // figures count up
+  // figures count up from zero every time they come into view
   document.querySelectorAll('[data-count]').forEach(el => {
-    const end = Number(el.dataset.count), from = end > 5000 ? 0 : end - 40, o = { v: from };
+    const end = Number(el.dataset.count), o = { v: 0 };
     const fmt = v => el.hasAttribute('data-sep') ? Math.round(v).toLocaleString('uk-UA').replace(/\s/g, '\u00a0') : String(Math.round(v));
-    el.textContent = fmt(from);
-    gsap.to(o, { v: end, duration: 2, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 85%' }, onUpdate: () => { el.textContent = fmt(o.v); } });
+    el.textContent = fmt(0);
+    gsap.to(o, { v: end, duration: end > 1000 ? 2.6 : 1.8, ease: 'power3.out', onUpdate: () => { el.textContent = fmt(o.v); },
+      scrollTrigger: { trigger: el, start: 'top 88%', toggleActions: 'restart none none reset' } });
   });
+
+  // running lines speed up and flip with the scroll, then settle back
+  const rows = [...document.querySelectorAll('.band .row, .marquee .row')];
+  if (rows.length) {
+    let boost = 1;
+    ScrollTrigger.create({ onUpdate: self => { boost = 1 + Math.min(Math.abs(self.getVelocity()) / 250, 6); } });
+    gsap.ticker.add(() => {
+      boost += (1 - boost) * .06;
+      rows.forEach(r => r.getAnimations().forEach(a => { a.playbackRate = boost; }));
+    });
+  }
   gsap.from('.chart div', { scaleY: 0, duration: 1.2, stagger: .08, ease: 'power3.out', scrollTrigger: { trigger: '.chart', start: 'top 80%' } });
 
   // "who we are": words light up one by one as the sentence crosses the screen
