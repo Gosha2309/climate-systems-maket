@@ -3,7 +3,7 @@ const loader = document.getElementById('loader');
 if (loader && document.documentElement.classList.contains('js')) {
   loader.style.animation = 'none';
   const pct = document.getElementById('ld-pct');
-  const waits = [...document.querySelectorAll('.hero .bg img')].map(i => i.complete ? Promise.resolve() : new Promise(r => { i.onload = i.onerror = r; }));
+  const waits = [...document.querySelectorAll('.hero .bg img[data-c="0"]')].map(i => i.complete ? Promise.resolve() : new Promise(r => { i.onload = i.onerror = r; }));
   if (document.fonts) waits.push(document.fonts.ready);
   let done = 0, shown = 0, t0 = performance.now();
   waits.forEach(w => w.then(() => done++));
@@ -168,20 +168,35 @@ if (range && cut) {
   apply(Math.round(shown)); go();
 }
 
-// Hero photos change every 5.4 s; the numbered bars show which one and how long it stays
-const slides = document.querySelectorAll('.hero .bg img');
-const tabs = document.querySelectorAll('.hero-nav button');
-if (slides.length > 1) {
-  let n = 0, timer;
-  const show = i => {
-    slides[n].classList.remove('on'); tabs[n].classList.remove('on');
-    n = i;
-    slides[n].classList.add('on');
-    void tabs[n].offsetWidth; tabs[n].classList.add('on');
-    if (!calm) { clearTimeout(timer); timer = setTimeout(() => show((n + 1) % slides.length), 5400); }
+// Hero: five clusters. Each shows its own photos one after another (2.8 s each), then the next cluster follows.
+// The bar under a cluster fills over the whole time it is shown; the thumbnails show which photo is on.
+const slides = [...document.querySelectorAll('.hero .bg img')];
+const tabs = [...document.querySelectorAll('.hero-nav button')];
+const heroCap = document.getElementById('hero-cap'), thumbs = document.getElementById('thumbs');
+if (slides.length && tabs.length && heroCap && thumbs) {
+  const PER = 2800;
+  let c = 0, k = 0, timer;
+  const set = () => slides.filter(s => s.dataset.c == c);
+  const paint = () => {
+    const s = set();
+    slides.forEach(x => x.classList.toggle('on', x === s[k]));
+    heroCap.innerHTML = `<b>${tabs[c].querySelector('span').textContent}</b>${s[k].dataset.cap}`;
+    thumbs.querySelectorAll('button').forEach((b, i) => b.classList.toggle('on', i === k));
   };
-  tabs.forEach((b, i) => b.addEventListener('click', () => show(i)));
-  if (!calm) timer = setTimeout(() => show(1), 5400);
+  const wait = () => { clearTimeout(timer); if (!calm) timer = setTimeout(step, PER); };
+  const pick = i => {
+    tabs[c].classList.remove('on');
+    c = i; k = 0;
+    const s = set();
+    thumbs.innerHTML = s.map(x => `<button type="button" aria-label="${x.dataset.cap}"><img src="${x.getAttribute('src')}" alt=""></button>`).join('');
+    thumbs.querySelectorAll('button').forEach((b, n) => b.addEventListener('click', () => { k = n; paint(); wait(); }));
+    tabs[c].style.setProperty('--d', s.length * PER / 1000 + 's');
+    void tabs[c].offsetWidth; tabs[c].classList.add('on');
+    paint(); wait();
+  };
+  const step = () => { if (++k < set().length) { paint(); wait(); } else pick((c + 1) % tabs.length); };
+  tabs.forEach((b, i) => b.addEventListener('click', () => pick(i)));
+  pick(0);
 }
 
 // "Climate Systems — це …" types one line after another
@@ -237,7 +252,6 @@ if (window.gsap && window.ScrollTrigger && document.documentElement.classList.co
       rows.forEach(r => r.getAnimations().forEach(a => { a.playbackRate = boost; }));
     });
   }
-  gsap.from('.chart div', { scaleY: 0, duration: 1.2, stagger: .08, ease: 'power3.out', scrollTrigger: { trigger: '.chart', start: 'top 80%' } });
 
   // "who we are": words light up one by one as the sentence crosses the screen
   const st = document.querySelector('.statement');

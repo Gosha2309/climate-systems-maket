@@ -1,5 +1,5 @@
 // Every file of the mockup is cached on the first visit; online it always loads the newest version, offline the saved one.
-const CACHE = 'cs-09802a5b93';
+const CACHE = 'cs-2462d5e826';
 const FILES = [
   "./",
   "app.js",
@@ -23,6 +23,7 @@ const FILES = [
   "img/heatpump.webp",
   "img/icon.png",
   "img/lift.webp",
+  "img/logo-dark-bg.svg",
   "img/logo-white.svg",
   "img/logo.svg",
   "img/mark.svg",
@@ -37,8 +38,8 @@ const FILES = [
   "img/whitelines.webp",
   "index.html",
   "manifest.json",
-  "object.html",
-  "objects.html",
+  "project.html",
+  "projects.html",
   "style.css",
   "vendor/ScrollTrigger.min.js",
   "vendor/gsap.min.js"
