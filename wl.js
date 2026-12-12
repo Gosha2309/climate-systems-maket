@@ -33,10 +33,36 @@
       const st = STYLE[type]; if (!st) continue;
       const pts = [];
       for (let i = 0; i < flat.length; i += 2) pts.push([flat[i] * k, flat[i + 1] * k]);
-      runs.push({ st, sys, pts, ph: (runs.length * 1.7) % 6.28 });
+      runs.push({ st: (sys === 'heat' || sys === 'cool') ? Object.assign({}, st, { w: st.w * 1.35 }) : st, sys, pts, ph: (runs.length * 1.7) % 6.28 });
     }
     runs.sort((a, b) => b.st.w - a.st.w);
     let T = 0, L = 1;
+    // weather behind the building: frost blue with snow, night navy, a hot dusky orange with a low sun
+    const W = canvas.width, H = canvas.height;
+    const flakes = Array.from({ length: 140 }, () => ({ x: Math.random(), y: Math.random(), s: .4 + Math.random(), p: Math.random() * 6 }));
+    const mix = (a, b, f) => a.map((v, i) => Math.round(v + (b[i] - v) * f));
+    const SKY = { cold: [[22, 52, 92], [52, 92, 132]], mild: [[13, 20, 36], [20, 30, 50]], hot: [[74, 34, 20], [150, 74, 34]] };
+    function sky(t, temp) {
+      const f = Math.max(-1, Math.min(1, (temp - 10) / 24)), side = f < 0 ? SKY.cold : SKY.hot, k = Math.abs(f);
+      const top = mix(SKY.mild[0], side[0], k), bot = mix(SKY.mild[1], side[1], k);
+      const g = ctx.createLinearGradient(0, 0, 0, H);
+      g.addColorStop(0, `rgb(${top})`); g.addColorStop(.85, `rgb(${bot})`); g.addColorStop(1, `rgb(${top})`);
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      if (temp > 22) { // the sun low on the right, breathing a little
+        const a = Math.min(1, (temp - 22) / 12), cx = W * .86, cy = H * .2, R = W * (.55 + .03 * Math.sin(t * .8));
+        const s = ctx.createRadialGradient(cx, cy, 0, cx, cy, R);
+        s.addColorStop(0, `rgba(255,214,150,${.95 * a})`); s.addColorStop(.12, `rgba(255,170,90,${.55 * a})`); s.addColorStop(1, "rgba(255,120,60,0)");
+        ctx.fillStyle = s; ctx.fillRect(0, 0, W, H);
+      }
+      if (temp < 3) { // snow falling behind the tower
+        const a = Math.min(1, (3 - temp) / 10 + .35);
+        ctx.fillStyle = `rgba(255,255,255,${.85 * a})`;
+        for (const fl of flakes) {
+          const y = ((fl.y + t * .045 * fl.s) % 1) * H, x = (fl.x + Math.sin(t * .7 + fl.p) * .01) * W;
+          ctx.beginPath(); ctx.arc(x, y, (1 + 1.6 * fl.s) * k, 0, 6.283); ctx.fill();
+        }
+      }
+    }
 
     function path(r) {
       const w = r.st.wave, n = r.pts.length;
@@ -54,11 +80,11 @@
       g.addColorStop(0, `rgba(${r.st.c},${a0})`); g.addColorStop(1, `rgba(${r.st.c},${a1})`); return g;
     }
 
-    return function draw(t, level) {
+    return function draw(t, level, temp = 10) {
       T = t;
       const live = runs.filter((r) => (level[r.sys] || 0) > .01);
       ctx.globalCompositeOperation = "source-over";
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      sky(t, temp);
       ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
       ctx.lineCap = "round"; ctx.lineJoin = "round";
       ctx.globalCompositeOperation = "lighter";

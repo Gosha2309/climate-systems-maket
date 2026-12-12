@@ -78,6 +78,7 @@ if (range && cut && window.wlFlows) {
   const dial = document.getElementById('dial'), stage = document.getElementById('stage');
   const out = document.getElementById('t-out'), say = document.getElementById('say');
   const img = cut.querySelector('img'), cv = cut.querySelector('canvas');
+  const nowT = cut.querySelector('.now b'), nowS = cut.querySelector('.now span');
   const text = t =>
     t < 5 ? 'Мороз. Тепловий насос бере тепло з геотермальних зондів під паркінгом і гріє воду для теплої підлоги й радіаторів. Рекуператори на даху віддають свіжому повітрю тепло витяжного, повітряні завіси тримають тепло біля входів.' :
     t < 16 ? 'Прохолодно. Тепла підлога й радіатори добирають кілька градусів, вентиляція з рекуперацією подає свіже повітря без протягів.' :
@@ -99,6 +100,10 @@ if (range && cut && window.wlFlows) {
       cards[k].classList.toggle('on', state[k]); cards[k].querySelector('em').textContent = state[k] ? 'увімк.' : 'вимк.';
     }
     say.textContent = text(t);
+    const names = { heat: 'опалення', cool: 'кондиціювання', vent: 'вентиляція', micro: 'завіси', park: 'паркінг' };
+    nowT.textContent = (t > 0 ? '+' : t < 0 ? '−' : '') + Math.abs(t) + '° надворі';
+    nowS.textContent = 'Працює: ' + Object.keys(names).filter(k => state[k]).map(k => names[k]).join(' · ');
+    cut.dataset.w = t < 5 ? 'cold' : t > 24 ? 'hot' : 'mild';
     range.setAttribute('aria-valuetext', `${t}° надворі. ${text(t)}`);
   };
   const frame = now => {
@@ -111,7 +116,7 @@ if (range && cut && window.wlFlows) {
       const goal = (state[k] ? 1 : 0) * (focus && focus !== k ? .15 : 1);
       level[k] = calm ? goal : level[k] + (goal - level[k]) * Math.min(1, dt * 4);
     }
-    if (draw) draw(calm ? 1.3 : sec, level);
+    if (draw) draw(calm ? 1.3 : sec, level, shown);
     if (!calm && seen) requestAnimationFrame(frame); else running = false;
   };
   const go = () => { if (!running) { running = true; prev = performance.now(); requestAnimationFrame(frame); } };
