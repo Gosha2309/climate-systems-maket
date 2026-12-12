@@ -661,11 +661,8 @@ section { padding: clamp(80px, 11vw, 160px) 0; position: relative; }
   .cut.wl img, .cut.wl canvas { object-fit: cover; object-position: 50% 62%; }
   .cut.wl .marks { display: none; }
 }
-/* v22: what is happening right now, over the render; colours follow the weather */
+/* v22: the outside temperature over the render */
 .cut.wl .now { position: absolute; left: 16px; top: 14px; margin: 0; display: grid; gap: 6px; pointer-events: none; }
 .cut.wl .now b { font-size: clamp(26px, 3vw, 40px); font-weight: 800; letter-spacing: -.03em; line-height: 1; color: #fff; font-variant-numeric: tabular-nums; }
-.cut.wl .now span { justify-self: start; font-size: 13px; font-weight: 700; color: #fff; background: rgba(255,255,255,.14); padding: 5px 10px; border-radius: 999px; transition: background .5s; }
-.cut.wl[data-w="cold"] .now span { background: rgba(80,150,230,.55); }
-.cut.wl[data-w="hot"] .now span { background: rgba(230,110,50,.6); }
 .cut.wl img { opacity: 0; }
 .cut.wl:not(.live) img { opacity: 1; background: #0d1424; }
