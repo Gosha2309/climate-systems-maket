@@ -69,102 +69,73 @@ buttons.forEach(b => b.addEventListener('click', () => {
   });
 }));
 
-// White Lines in section. Outside temperature decides which systems run; the flats stay at +22°.
-// Dots travel along the hidden data-flow paths: heat from the heat pump, refrigerant to the cassettes,
-// supply air down the shaft and extract air back up through the heat-recovery wheel.
+// White Lines in section, the night render. Outside temperature decides which systems run; the flats stay at +22°.
+// Light runs along the ducts and pipes of the systems that are on (wl.js); the others fade out.
 const range = document.getElementById('t');
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const cut = document.getElementById('cut');
-if (range && cut) {
-  const NS = 'http://www.w3.org/2000/svg';
+if (range && cut && window.wlFlows) {
   const dial = document.getElementById('dial'), stage = document.getElementById('stage');
   const out = document.getElementById('t-out'), say = document.getElementById('say');
-  const COL = { heat: '#e9967a', cool: '#9fd3f2', sup: '#e8eaec', ext: '#a89f98', park: '#8f8a85' };
-  const SYS = { heat: 'heat', cool: 'cool', sup: 'vent', ext: 'vent', park: 'park' };
+  const img = cut.querySelector('img'), cv = cut.querySelector('canvas');
   const text = t =>
-    t < 5 ? 'Мороз. Тепловий насос у підвалі гріє воду для теплої підлоги, вентиляція подає свіже повітря, а колесо рекуператора віддає йому тепло витяжного. Зволожувач тримає вологість 40–60%.' :
-    t < 16 ? 'Прохолодно. Тепла підлога добирає кілька градусів, вентиляція з рекуперацією подає свіже повітря без протягів.' :
+    t < 5 ? 'Мороз. Тепловий насос бере тепло з геотермальних зондів під паркінгом і гріє воду для теплої підлоги й радіаторів. Рекуператори на даху віддають свіжому повітрю тепло витяжного, повітряні завіси тримають тепло біля входів.' :
+    t < 16 ? 'Прохолодно. Тепла підлога й радіатори добирають кілька градусів, вентиляція з рекуперацією подає свіже повітря без протягів.' :
     t <= 24 ? 'Комфортно. Працює лише вентиляція — найекономніший режим.' :
-    t <= 28 ? 'Тепло. Зовнішні блоки VRF на даху женуть холодоагент до касет у квартирах, касети знімають зайве тепло.' :
+    t <= 28 ? 'Тепло. Зовнішні блоки VRF на даху женуть холодоагент до касет у квартирах і магазинах, касети знімають зайве тепло.' :
     'Спека. Кондиціювання на повну, автоматика осушує повітря, щоб у квартирах не було задушливо.';
   const on = t => ({ heat: t < 16, cool: t > 24, vent: true, micro: t < 5 || t > 28, park: true });
-
-  // every flow path becomes a row of dots
-  const flows = [...cut.querySelectorAll('[data-flow]')].map(p => {
-    const len = p.getTotalLength(), n = Number(p.dataset.n), kind = p.dataset.flow;
-    const g = document.createElementNS(NS, 'g'); p.after(g);
-    const dots = Array.from({ length: n }, () => { const c = document.createElementNS(NS, 'circle'); c.setAttribute('r', kind === 'park' ? 3 : 3.4); c.setAttribute('fill', COL[kind]); g.append(c); return c; });
-    return { p, len, kind, dots, sys: SYS[kind], speed: kind === 'heat' ? 40 : kind === 'cool' ? 70 : 55, off: Math.random() * len };
-  });
-  // little emitters: warm air rising off the floors, cold air falling from the cassettes, mist in the humidifier
-  const emit = (sel, n, make) => { const g = cut.querySelector(sel); return Array.from({ length: n }, (_, i) => { const c = document.createElementNS(NS, 'circle'); g.append(c); return make(c, i); }); };
-  const warm = emit('[data-emit="warm"]', 48, (c, i) => ({ c, x: 300 + (i * 97) % 380, f: i * .13 % 1, row: i % 8 }));
-  const cold = emit('[data-emit="cold"]', 64, (c, i) => ({ c, x: [338, 490][i % 2] + (i % 5 - 2) * 5, f: i * .17 % 1, row: Math.floor(i / 8) % 8 }));
-  const drops = emit('[data-emit="drops"]', 10, (c, i) => ({ c, f: i / 10 }));
-  warm.forEach(w => { w.c.setAttribute('r', 2.4); w.c.setAttribute('fill', '#e9967a'); });
-  cold.forEach(w => { w.c.setAttribute('r', 2.4); w.c.setAttribute('fill', '#bfe3f7'); });
-  drops.forEach(w => { w.c.setAttribute('r', 2); w.c.setAttribute('fill', '#bfe3f7'); });
-  // weather
-  const wx = document.getElementById('weather');
-  const flakes = Array.from({ length: 70 }, () => { const c = document.createElementNS(NS, 'circle'); c.setAttribute('fill', '#fff'); wx.append(c); return { c, x: Math.random() * 1000, y: Math.random() * 640, s: .5 + Math.random() }; });
-  const spin = [...cut.querySelectorAll('.blade, .spoke')];
-  const groups = Object.fromEntries([...cut.querySelectorAll('.sys-g')].map(g => [g.dataset.s, g]));
   const marks = Object.fromEntries([...cut.querySelectorAll('.marks [data-m]')].map(g => [g.dataset.m, g]));
   const cards = Object.fromEntries([...dial.querySelectorAll('[data-sys]')].map(b => [b.dataset.sys, b]));
+  const level = { heat: 0, cool: 0, vent: 0, micro: 0, park: 0 };
+  let focus = null;
 
-  let T = Number(range.value), shown = T, touched = false, seen = true, running = false, prev = performance.now(), sec = 0, state = {};
-  const SKY = { cold: ['#142131', '#22313f'], mild: ['#1a2027', '#2a2f33'], hot: ['#2a1d18', '#3a2a22'] };
-  const lerp = (a, b, f) => { const A = a.match(/\w\w/g).map(h => parseInt(h, 16)), B = b.match(/\w\w/g).map(h => parseInt(h, 16)); return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * f).toString(16).padStart(2, '0')).join(''); };
-
+  let T = Number(range.value), shown = T, touched = false, seen = true, running = false, prev = performance.now(), sec = 0, state = {}, draw = null;
   const apply = t => {
     out.textContent = (t > 0 ? '+' : t < 0 ? '−' : '') + Math.abs(t);
     state = on(t);
     for (const k in state) {
-      groups[k]?.classList.toggle('on', state[k]); marks[k]?.classList.toggle('on', state[k]);
+      marks[k]?.classList.toggle('on', state[k]);
       cards[k].classList.toggle('on', state[k]); cards[k].querySelector('em').textContent = state[k] ? 'увімк.' : 'вимк.';
     }
     say.textContent = text(t);
     range.setAttribute('aria-valuetext', `${t}° надворі. ${text(t)}`);
-    const f = (t + 20) / 60, a = f < .5 ? SKY.cold : SKY.hot, k = f < .5 ? 1 - f * 2 : (f - .5) * 2;
-    stage.style.setProperty('--sky1', lerp(SKY.mild[0], a[0], k)); stage.style.setProperty('--sky2', lerp(SKY.mild[1], a[1], k));
-    cut.querySelector('.sun').style.opacity = t > 20 ? Math.min(1, (t - 20) / 12) : 0;
   };
-
   const frame = now => {
     const dt = Math.min(.05, (now - prev) / 1000); prev = now; sec += dt;
     if (!touched && !calm) { T = 10 - 28 * Math.cos(sec / 20 * Math.PI * 2); range.value = Math.round(T); }
     const before = Math.round(shown);
     shown += (T - shown) * (calm ? 1 : Math.min(1, dt * 5));
     if (Math.round(shown) !== before) apply(Math.round(shown));
-    flows.forEach(f => {
-      const live = state[f.sys];
-      f.off = (f.off + (live ? f.speed * dt : 0)) % f.len;
-      f.dots.forEach((d, i) => {
-        if (!live) { d.setAttribute('opacity', 0); return; }
-        const L = (f.off + i * f.len / f.dots.length) % f.len, pt = f.p.getPointAtLength(L);
-        d.setAttribute('cx', pt.x); d.setAttribute('cy', pt.y);
-        d.setAttribute('opacity', Math.min(1, L / 30, (f.len - L) / 30) * .95);
-      });
-    });
-    warm.forEach(w => { w.f = (w.f + dt * .35) % 1; const y = 160 + 60 * (w.row + 1) - 10 - w.f * 34; w.c.setAttribute('cx', w.x + Math.sin(w.f * 6 + w.x) * 4); w.c.setAttribute('cy', y); w.c.setAttribute('opacity', state.heat ? Math.sin(w.f * Math.PI) * .7 : 0); });
-    cold.forEach(w => { w.f = (w.f + dt * .5) % 1; const y = 160 + 60 * w.row + 18 + w.f * 32; w.c.setAttribute('cx', w.x + (w.x % 3 - 1) * w.f * 14); w.c.setAttribute('cy', y); w.c.setAttribute('opacity', state.cool ? Math.sin(w.f * Math.PI) * .8 : 0); });
-    drops.forEach(w => { w.f = (w.f + dt * .6) % 1; w.c.setAttribute('cx', 618 + (w.f * 97 % 1) * 24); w.c.setAttribute('cy', 108 + w.f * 40); w.c.setAttribute('opacity', state.micro ? Math.sin(w.f * Math.PI) : 0); });
-    const snow = shown < 3 ? Math.min(1, (3 - shown) / 10 + .3) : 0;
-    flakes.forEach((fl, i) => { fl.y = (fl.y + dt * 30 * fl.s) % 640; const x = fl.x + Math.sin(sec + i) * 6, inside = x > 216 && x < 784 && fl.y > 150; fl.c.setAttribute('cx', x); fl.c.setAttribute('cy', fl.y); fl.c.setAttribute('r', 1.6 * fl.s + .6); fl.c.setAttribute('opacity', inside ? 0 : snow * .8); });
-    spin.forEach((s, i) => { const live = s.classList.contains('spoke') ? state.vent : state.cool; s.style.transform = `rotate(${(live ? sec * (s.classList.contains('spoke') ? 90 : 360) : 0) % 360}deg)`; });
+    for (const k in level) {
+      const goal = (state[k] ? 1 : 0) * (focus && focus !== k ? .15 : 1);
+      level[k] = calm ? goal : level[k] + (goal - level[k]) * Math.min(1, dt * 4);
+    }
+    if (draw) draw(calm ? 1.3 : sec, level);
     if (!calm && seen) requestAnimationFrame(frame); else running = false;
   };
   const go = () => { if (!running) { running = true; prev = performance.now(); requestAnimationFrame(frame); } };
+  const once = () => { if (calm || !seen) requestAnimationFrame(frame); };
 
-  range.addEventListener('input', () => { touched = true; T = Number(range.value); if (calm) { shown = T; apply(T); requestAnimationFrame(frame); } });
-  // a card points at its system on the drawing
+  range.addEventListener('input', () => { touched = true; T = Number(range.value); if (calm) shown = T, apply(T); once(); });
+  // a card points at its system on the render: the others dim
   Object.entries(cards).forEach(([k, b]) => {
-    const hl = v => { cut.classList.toggle('focus', v); groups[k]?.classList.toggle('hl', v); };
+    const hl = v => { focus = v ? k : null; cut.classList.toggle('focus', v); marks[k]?.classList.toggle('hl', v); once(); };
     b.addEventListener('mouseenter', () => hl(true)); b.addEventListener('mouseleave', () => hl(false));
     b.addEventListener('focus', () => hl(true)); b.addEventListener('blur', () => hl(false));
-    b.addEventListener('click', () => { touched = true; T = k === 'heat' ? -12 : k === 'cool' ? 32 : k === 'micro' ? -18 : 20; range.value = T; if (calm) { shown = T; apply(T); requestAnimationFrame(frame); } });
+    b.addEventListener('click', () => { touched = true; T = k === 'heat' ? -12 : k === 'cool' ? 32 : k === 'micro' ? -18 : 20; range.value = T; if (calm) shown = T, apply(T); once(); });
   });
-  if ('IntersectionObserver' in window) new IntersectionObserver(es => { seen = es[0].isIntersecting; if (seen) go(); }).observe(stage);
+  // the flow data loads when the section comes near; the canvas is sized to what the screen shows
+  const start = () => fetch('img/wl-flows.json').then(r => r.json()).then(async data => {
+    await img.decode().catch(() => {});
+    const w = Math.min(1200, Math.round(cut.clientWidth * Math.min(2, devicePixelRatio || 1)));
+    cv.width = w; cv.height = Math.round(w * 1.25);
+    draw = wlFlows(cv, img, data); cut.classList.add('live'); once(); go();
+  }).catch(() => {});
+  if ('IntersectionObserver' in window) {
+    let started = false;
+    new IntersectionObserver(es => { seen = es[0].isIntersecting; if (seen) { if (!started) { started = true; start(); } go(); } }, { rootMargin: '300px' }).observe(stage);
+  } else start();
   apply(Math.round(shown)); go();
 }
 
@@ -296,4 +267,14 @@ if (window.gsap && window.ScrollTrigger && document.documentElement.classList.co
   });
 } else {
   document.documentElement.classList.remove('js');
+}
+
+// project rows: photos open with a sideways wipe as each row arrives
+if (window.gsap && window.ScrollTrigger && document.documentElement.classList.contains('js') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.querySelectorAll('.cl').forEach(row => {
+    const imgs = row.querySelectorAll('.pics img');
+    if (!imgs.length) return;
+    gsap.fromTo(imgs, { clipPath: 'inset(0 100% 0 0)', scale: 1.12 }, { clipPath: 'inset(0 0% 0 0)', scale: 1, duration: 1.3, stagger: .15, ease: 'power3.out',
+      scrollTrigger: { trigger: row, start: 'top 80%' } });
+  });
 }

@@ -1,5 +1,5 @@
 // Every file of the mockup is cached on the first visit; online it always loads the newest version, offline the saved one.
-const CACHE = 'cs-c4bd30bba6';
+const CACHE = 'cs-385703e8be';
 const FILES = [
   "./",
   "app.js",
@@ -36,13 +36,16 @@ const FILES = [
   "img/verywell.webp",
   "img/warehouse.webp",
   "img/whitelines.webp",
+  "img/wl-cut.webp",
+  "img/wl-flows.json",
   "index.html",
   "manifest.json",
   "project.html",
   "projects.html",
   "style.css",
   "vendor/ScrollTrigger.min.js",
-  "vendor/gsap.min.js"
+  "vendor/gsap.min.js",
+  "wl.js"
 ];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));

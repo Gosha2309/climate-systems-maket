@@ -595,3 +595,69 @@ section { padding: clamp(80px, 11vw, 160px) 0; position: relative; }
 .vals.four { grid-template-columns: repeat(4, 1fr); }
 @media (max-width: 900px) { .vals.four { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 560px) { .vals.four { grid-template-columns: 1fr; } }
+
+/* ---------- v19: Alla's notes ---------- */
+/* first screen: one headline, one text size, everything incl. the 01–05 tabs fits the screen */
+.hero .wrap { padding-top: clamp(92px, 13vh, 140px); padding-bottom: clamp(18px, 3.2vh, 44px); }
+.hero h1 { font-size: clamp(40px, min(7vw, 10.5vh), 112px); margin: 0 0 clamp(14px, 2.6vh, 28px); }
+.hero h1 em { color: inherit; -webkit-text-stroke: 0; }
+.hero .lead { font-size: clamp(16px, min(1.5vw, 2.3vh), 20px); }
+.hero-foot { margin-top: clamp(18px, 3.4vh, 40px); }
+.hero-cl { margin: clamp(16px, 3.6vh, 56px) 0 12px; }
+.hero-cap, .hero-cap b { font-size: 15px; }
+.hero-cap b { font-weight: 700; }
+.hero-nav b { font-size: 15px; font-weight: 700; letter-spacing: 0; }
+.hero-nav span { font-size: 15px; }
+.hero-nav button { padding-top: 12px; gap: 4px; }
+
+/* +22°: light section, the drawing sits in it like a picture; drawing and panel are equal halves, top and bottom aligned */
+.plus22 { background: var(--soft); }
+.plus22 .head p { color: var(--mute); }
+.p22 { grid-template-columns: 1fr 1fr; align-items: stretch; }
+.stage { display: flex; align-items: center; border: 0; }
+.panel { position: static; display: flex; flex-direction: column; }
+.panel .sys { margin-top: auto; }
+.hud small, .panel .scale { color: var(--mute); }
+.panel .say { color: var(--ink); }
+.panel input::-webkit-slider-thumb { background: var(--ink); box-shadow: 0 0 0 7px rgba(53,53,53,.12); }
+.panel input::-moz-range-thumb { background: var(--ink); }
+.sys { background: var(--line); border-color: var(--line); }
+.sys button { background: #fff; color: var(--ink); }
+.sys button:focus-visible { outline-color: var(--ink); }
+.sys i { border-color: #c4c5c8; color: var(--mute); }
+.sys p { color: var(--mute); }
+.sys em { color: #a9aaad; }
+.sys .on i { background: var(--ink); border-color: var(--ink); color: #fff; }
+.sys .on em { color: var(--ink); }
+.sys .on.hot { background: linear-gradient(100deg, rgba(208,2,12,.1), #fff 70%); }
+.sys .on.cold { background: linear-gradient(100deg, rgba(62,150,230,.14), #fff 70%); }
+.sys .on.air { background: linear-gradient(100deg, rgba(53,53,53,.07), #fff 70%); }
+@media (max-width: 1000px) { .p22 { grid-template-columns: 1fr; } .stage { display: block; } }
+
+/* project photos open with a wipe when the row comes into view */
+.cl .pics img { clip-path: inset(0 0 0 0); }
+
+/* v20: headline a touch smaller; lead and buttons share one text style */
+.hero h1 { font-size: clamp(38px, min(6.2vw, 9.4vh), 96px); }
+.hero .lead, .hero .btn { font-size: clamp(16px, min(1.4vw, 2.2vh), 19px); font-weight: 500; letter-spacing: 0; line-height: 1.5; }
+.hero .btn { line-height: 1; }
+
+/* v21: +22° over the night render of White Lines; light runs along the systems that are on */
+.stage { background: #0d1424; }
+.cut.wl { position: relative; aspect-ratio: 4 / 5; width: 100%; }
+.cut.wl img, .cut.wl canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.cut.wl canvas { opacity: 0; transition: opacity .6s; }
+.cut.wl.live canvas { opacity: 1; }
+.cut.wl .marks span { position: absolute; display: flex; align-items: center; gap: 8px; transform: translate(-14px, -50%); pointer-events: none; transition: opacity .4s; }
+.cut.wl .marks span.l { flex-direction: row-reverse; transform: translate(calc(-100% + 14px), -50%); }
+.cut.wl .marks i { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; font-style: normal; font-size: 13px; font-weight: 800; background: rgba(13,20,36,.85); border: 1.5px solid #6e7684; color: #9aa3b2; transition: .4s; }
+.cut.wl .marks b { font-size: 13px; font-weight: 700; color: #c9d1de; background: rgba(13,20,36,.7); padding: 3px 8px; border-radius: 4px; white-space: nowrap; }
+.cut.wl .marks .on i { background: #f2f3f4; border-color: #f2f3f4; color: #121314; }
+.cut.wl.focus .marks span:not(.hl) { opacity: .25; }
+.cut.wl .name { position: absolute; left: 16px; bottom: 12px; margin: 0; font-size: 13px; font-weight: 600; color: #7d8696; }
+@media (max-width: 1000px) { .cut.wl .marks b { display: none; } .cut.wl .marks span.l { transform: translate(-14px, -50%); } }
+@media (max-width: 1000px) {
+  .cut.wl { aspect-ratio: auto; height: min(56vh, 125vw); }
+  .cut.wl img, .cut.wl canvas { object-fit: cover; object-position: 50% 62%; }
+  .cut.wl .marks { display: none; }
+}

@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <title>Climate Systems — найкращі кліматичні рішення</title>
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="style.css?v=18">
+<link rel="stylesheet" href="style.css?v=21">
 <script>
   // motion classes only when motion is allowed; if the script never arrives, the page shows as is
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -60,7 +60,6 @@
     <img src="img/ahu.webp" alt="Припливна установка (фото-приклад)" data-c="4" data-cap="Припливна установка (фото-приклад)" style="object-position:50% 50%">
   </div>
   <div class="wrap">
-    <span class="caps" data-rise>Climate Systems · з 2007 року</span>
     <h1 data-rise>Найкращі <em>кліматичні</em> рішення</h1>
     <p class="lead" data-rise>Команда професіоналів, яка з 2007 року створює комфортний та енергоефективний клімат для людей і бізнесу.</p>
     <div class="hero-foot" data-rise>
@@ -136,7 +135,7 @@
 </section>
 
 <!-- 3б. Живий перемикач: наш об'єкт у розрізі -->
-<section class="plus22 dark">
+<section class="plus22" id="plus22">
   <div class="wrap">
     <div class="head">
       <div><h2>Усередині завжди +22°</h2></div>
@@ -144,78 +143,18 @@
     </div>
     <div class="p22">
       <div class="stage" id="stage">
-        <svg class="cut" id="cut" viewBox="0 0 1000 820" role="img" aria-label="ЖК White Lines у розрізі: тепловий насос і тепла підлога, кондиціювання VRF, вентиляція з рекуперацією, мікроклімат і вентиляція паркінгу">
-<defs>
-  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sky1)"/><stop offset="1" stop-color="var(--sky2)"/></linearGradient>
-  <radialGradient id="sun"><stop offset="0" stop-color="#f3c79b" stop-opacity=".9"/><stop offset="1" stop-color="#f3c79b" stop-opacity="0"/></radialGradient>
-</defs>
-<rect width="1000" height="640" fill="url(#sky)"/>
-<circle class="sun" cx="880" cy="110" r="120" fill="url(#sun)"/>
-<rect class="earth" y="640" width="1000" height="180"/>
-<rect class="basement" x="230" y="644" width="610" height="150"/>
-<path class="ground" d="M0 640H1000"/>
-<g class="tree"><path d="M110 640v-60"/><circle cx="110" cy="556" r="34"/><path d="M900 640v-46"/><circle cx="900" cy="574" r="26"/></g>
-<g class="building"><rect class="room" x="230" y="164" width="540" height="56"/>
-<path class="wall" d="M420 164V220"/>
-<path class="wall" d="M560 164V220"/>
-<path class="glass" d="M230 176v30M770 176v30"/>
-<rect class="room" x="230" y="224" width="540" height="56"/>
-<path class="wall" d="M420 224V280"/>
-<path class="wall" d="M560 224V280"/>
-<path class="glass" d="M230 236v30M770 236v30"/>
-<rect class="room" x="230" y="284" width="540" height="56"/>
-<path class="wall" d="M420 284V340"/>
-<path class="wall" d="M560 284V340"/>
-<path class="glass" d="M230 296v30M770 296v30"/>
-<rect class="room" x="230" y="344" width="540" height="56"/>
-<path class="wall" d="M420 344V400"/>
-<path class="wall" d="M560 344V400"/>
-<path class="glass" d="M230 356v30M770 356v30"/>
-<rect class="room" x="230" y="404" width="540" height="56"/>
-<path class="wall" d="M420 404V460"/>
-<path class="wall" d="M560 404V460"/>
-<path class="glass" d="M230 416v30M770 416v30"/>
-<rect class="room" x="230" y="464" width="540" height="56"/>
-<path class="wall" d="M420 464V520"/>
-<path class="wall" d="M560 464V520"/>
-<path class="glass" d="M230 476v30M770 476v30"/>
-<rect class="room" x="230" y="524" width="540" height="56"/>
-<path class="wall" d="M420 524V580"/>
-<path class="wall" d="M560 524V580"/>
-<path class="glass" d="M230 536v30M770 536v30"/>
-<rect class="room" x="230" y="584" width="540" height="56"/>
-<path class="wall" d="M420 584V640"/>
-<path class="wall" d="M560 584V640"/>
-<path class="glass" d="M230 596v30M770 596v30"/>
-<path class="slab" d="M216 160H784"/>
-<path class="slab" d="M216 220H784"/>
-<path class="slab" d="M216 280H784"/>
-<path class="slab" d="M216 340H784"/>
-<path class="slab" d="M216 400H784"/>
-<path class="slab" d="M216 460H784"/>
-<path class="slab" d="M216 520H784"/>
-<path class="slab" d="M216 580H784"/>
-<path class="slab" d="M216 640H784"/>
-<path class="shaft" d="M714 160V640M766 160V640"/></g>
-<g class="sys-g" data-s="park"><g class="unit"><rect x="300" y="650" width="40" height="22" rx="3"/><circle class="fan" cx="320" cy="661" r="8"/></g><g class="unit"><rect x="470" y="650" width="40" height="22" rx="3"/><circle class="fan" cx="490" cy="661" r="8"/></g><path class="duct ext" d="M812 666V622"/><rect class="unit-r" x="800" y="610" width="24" height="14" rx="2"/><path data-flow="park" data-n="16" d="M240 666H812V622"/></g><g class="cars"><path class="car" d="M260 776h64v-14l-10-14h-40l-12 14z"/><path class="car" d="M360 776h64v-14l-10-14h-40l-12 14z"/><path class="car" d="M460 776h64v-14l-10-14h-40l-12 14z"/></g>
-<g class="sys-g" data-s="heat"><g class="unit"><rect x="610" y="680" width="92" height="70" rx="4"/><path d="M624 700h64M624 715h64M624 730h40"/></g><path class="pipe hot" d="M640 712H268V170"/><path class="pipe hot floorline" d="M268 213h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4"/><path class="pipe hot floorline" d="M268 273h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4"/><path class="pipe hot floorline" d="M268 333h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4"/><path class="pipe hot floorline" d="M268 393h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4"/><path class="pipe hot floorline" d="M268 453h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4"/><path class="pipe hot floorline" d="M268 513h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4"/><path class="pipe hot floorline" d="M268 573h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4"/><path class="pipe hot floorline" d="M268 633h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4"/><g class="emit" data-emit="warm"></g><path data-flow="heat" data-n="14" d="M640 712H268V170"/><path data-flow="heat" data-n="4" d="M268 213h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4"/><path data-flow="heat" data-n="4" d="M268 273h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4"/><path data-flow="heat" data-n="4" d="M268 333h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4"/><path data-flow="heat" data-n="4" d="M268 393h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4"/><path data-flow="heat" data-n="4" d="M268 453h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4"/><path data-flow="heat" data-n="4" d="M268 513h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4"/><path data-flow="heat" data-n="4" d="M268 573h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4"/><path data-flow="heat" data-n="4" d="M268 633h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4h28c6 0 6-4 12-4s6 4 12 4"/></g>
-<g class="sys-g" data-s="vent"><g class="unit"><rect x="560" y="98" width="206" height="58" rx="4"/><circle class="wheel" cx="690" cy="127" r="20"/><path class="spoke" d="M690 107v40M670 127h40M676 113l28 28M704 113l-28 28"/><path d="M580 110v34M596 110v34"/></g><path class="duct sup" d="M728 156V610"/><path class="duct ext" d="M752 610V156"/><path class="duct sup thin" d="M728 182H590"/><path class="duct ext thin" d="M640 194H752"/><path class="duct sup thin" d="M728 242H590"/><path class="duct ext thin" d="M640 254H752"/><path class="duct sup thin" d="M728 302H590"/><path class="duct ext thin" d="M640 314H752"/><path class="duct sup thin" d="M728 362H590"/><path class="duct ext thin" d="M640 374H752"/><path class="duct sup thin" d="M728 422H590"/><path class="duct ext thin" d="M640 434H752"/><path class="duct sup thin" d="M728 482H590"/><path class="duct ext thin" d="M640 494H752"/><path class="duct sup thin" d="M728 542H590"/><path class="duct ext thin" d="M640 554H752"/><path class="duct sup thin" d="M728 602H590"/><path class="duct ext thin" d="M640 614H752"/><path data-flow="sup" data-n="5" d="M728 156V182H590"/><path data-flow="ext" data-n="4" d="M640 194H752V156"/><path data-flow="sup" data-n="5" d="M728 156V242H590"/><path data-flow="ext" data-n="4" d="M640 254H752V156"/><path data-flow="sup" data-n="5" d="M728 156V302H590"/><path data-flow="ext" data-n="4" d="M640 314H752V156"/><path data-flow="sup" data-n="5" d="M728 156V362H590"/><path data-flow="ext" data-n="4" d="M640 374H752V156"/><path data-flow="sup" data-n="5" d="M728 156V422H590"/><path data-flow="ext" data-n="4" d="M640 434H752V156"/><path data-flow="sup" data-n="5" d="M728 156V482H590"/><path data-flow="ext" data-n="4" d="M640 494H752V156"/><path data-flow="sup" data-n="5" d="M728 156V542H590"/><path data-flow="ext" data-n="4" d="M640 554H752V156"/><path data-flow="sup" data-n="5" d="M728 156V602H590"/><path data-flow="ext" data-n="4" d="M640 614H752V156"/></g>
-<g class="sys-g" data-s="cool"><g class="unit"><rect x="246" y="106" width="66" height="50" rx="3"/><circle class="fan" cx="279" cy="131" r="17"/><path class="blade" d="M279 116v30M264 131h30"/></g><g class="unit"><rect x="322" y="106" width="66" height="50" rx="3"/><circle class="fan" cx="355" cy="131" r="17"/><path class="blade" d="M355 116v30M340 131h30"/></g><path class="pipe cold" d="M280 156V164M250 156V630"/><path class="pipe cold" d="M250 172H520"/><rect class="cass" x="318" y="168" width="40" height="8" rx="2"/><rect class="cass" x="470" y="168" width="40" height="8" rx="2"/><path class="pipe cold" d="M250 232H520"/><rect class="cass" x="318" y="228" width="40" height="8" rx="2"/><rect class="cass" x="470" y="228" width="40" height="8" rx="2"/><path class="pipe cold" d="M250 292H520"/><rect class="cass" x="318" y="288" width="40" height="8" rx="2"/><rect class="cass" x="470" y="288" width="40" height="8" rx="2"/><path class="pipe cold" d="M250 352H520"/><rect class="cass" x="318" y="348" width="40" height="8" rx="2"/><rect class="cass" x="470" y="348" width="40" height="8" rx="2"/><path class="pipe cold" d="M250 412H520"/><rect class="cass" x="318" y="408" width="40" height="8" rx="2"/><rect class="cass" x="470" y="408" width="40" height="8" rx="2"/><path class="pipe cold" d="M250 472H520"/><rect class="cass" x="318" y="468" width="40" height="8" rx="2"/><rect class="cass" x="470" y="468" width="40" height="8" rx="2"/><path class="pipe cold" d="M250 532H520"/><rect class="cass" x="318" y="528" width="40" height="8" rx="2"/><rect class="cass" x="470" y="528" width="40" height="8" rx="2"/><path class="pipe cold" d="M250 592H520"/><rect class="cass" x="318" y="588" width="40" height="8" rx="2"/><rect class="cass" x="470" y="588" width="40" height="8" rx="2"/><g class="emit" data-emit="cold"></g><path data-flow="cool" data-n="5" d="M250 156V172H520"/><path data-flow="cool" data-n="5" d="M250 156V232H520"/><path data-flow="cool" data-n="5" d="M250 156V292H520"/><path data-flow="cool" data-n="5" d="M250 156V352H520"/><path data-flow="cool" data-n="5" d="M250 156V412H520"/><path data-flow="cool" data-n="5" d="M250 156V472H520"/><path data-flow="cool" data-n="5" d="M250 156V532H520"/><path data-flow="cool" data-n="5" d="M250 156V592H520"/></g>
-<g class="sys-g" data-s="micro"><g class="unit"><rect x="610" y="104" width="40" height="46" rx="2"/></g><g class="emit" data-emit="drops"></g><circle class="sensor" cx="400" cy="194" r="4"/><circle class="sensor" cx="540" cy="194" r="4"/><circle class="sensor" cx="700" cy="194" r="4"/><circle class="sensor" cx="400" cy="254" r="4"/><circle class="sensor" cx="540" cy="254" r="4"/><circle class="sensor" cx="700" cy="254" r="4"/><circle class="sensor" cx="400" cy="314" r="4"/><circle class="sensor" cx="540" cy="314" r="4"/><circle class="sensor" cx="700" cy="314" r="4"/><circle class="sensor" cx="400" cy="374" r="4"/><circle class="sensor" cx="540" cy="374" r="4"/><circle class="sensor" cx="700" cy="374" r="4"/><circle class="sensor" cx="400" cy="434" r="4"/><circle class="sensor" cx="540" cy="434" r="4"/><circle class="sensor" cx="700" cy="434" r="4"/><circle class="sensor" cx="400" cy="494" r="4"/><circle class="sensor" cx="540" cy="494" r="4"/><circle class="sensor" cx="700" cy="494" r="4"/><circle class="sensor" cx="400" cy="554" r="4"/><circle class="sensor" cx="540" cy="554" r="4"/><circle class="sensor" cx="700" cy="554" r="4"/><circle class="sensor" cx="400" cy="614" r="4"/><circle class="sensor" cx="540" cy="614" r="4"/><circle class="sensor" cx="700" cy="614" r="4"/></g>
-<g class="weather" id="weather"></g>
-<g class="tags">
-  <g class="tag22" transform="translate(340 320)"><rect x="-38" y="-17" width="76" height="34" rx="2"/><text>+22°</text></g>
-  <g class="tag22" transform="translate(490 500)"><rect x="-38" y="-17" width="76" height="34" rx="2"/><text>+22°</text></g>
-</g>
-<g class="marks">
-  <g data-m="heat" transform="translate(735 715)"><circle r="17"/><text>1</text><text class="lbl" x="26">Тепловий насос</text></g>
-  <g data-m="cool" transform="translate(222 78)"><circle r="17"/><text>2</text><text class="lbl" x="26">Зовнішні блоки VRF</text></g>
-  <g data-m="vent" transform="translate(800 120)"><circle r="17"/><text>3</text><text class="lbl" x="26">Рекуператор</text></g>
-  <g data-m="micro" transform="translate(630 74)"><circle r="17"/><text>4</text><text class="lbl" x="26">Зволожувач</text></g>
-  <g data-m="park" transform="translate(240 730)"><circle r="17"/><text>5</text><text class="lbl" x="26">Вентиляція паркінгу</text></g>
-</g>
-<text class="name" x="230" y="812">ЖК White Lines, Київ · схема в розрізі</text>
-</svg>
+        <div class="cut wl" id="cut" role="img" aria-label="ЖК White Lines у розрізі вночі: геотермальні зонди й тепловий насос, тепла підлога й радіатори, VRF-кондиціювання, приплив і витяжка з рекуператорами на даху, вентиляція паркінгу">
+          <img src="img/wl-cut.webp" alt="" width="1200" height="1500" decoding="async">
+          <canvas width="1200" height="1500" aria-hidden="true"></canvas>
+          <div class="marks" aria-hidden="true">
+            <span data-m="heat" style="left:32.4%;top:84.3%"><i>1</i><b>Тепловий насос</b></span>
+            <span data-m="cool" class="l" style="left:55%;top:15.7%"><i>2</i><b>Блоки VRF</b></span>
+            <span data-m="vent" style="left:64.4%;top:13.8%"><i>3</i><b>Рекуператори</b></span>
+            <span data-m="micro" style="left:74%;top:78.7%"><i>4</i><b>Завіси</b></span>
+            <span data-m="park" style="left:54.8%;top:81.2%"><i>5</i><b>Паркінг</b></span>
+          </div>
+          <p class="name">ЖК White Lines, Київ · розріз</p>
+        </div>
       </div>
       <div class="panel" id="dial">
         <div class="hud">
@@ -229,8 +168,8 @@
           <button type="button" data-sys="heat" class="hot"><i>1</i><div><h3>Опалення</h3><p>Тепловий насос, тепла підлога</p></div><em>вимк.</em></button>
           <button type="button" data-sys="cool" class="cold"><i>2</i><div><h3>Кондиціювання</h3><p>VRF: блоки на даху, касети в квартирах</p></div><em>вимк.</em></button>
           <button type="button" data-sys="vent" class="air"><i>3</i><div><h3>Вентиляція</h3><p>Приплив і витяжка з рекуперацією тепла</p></div><em>вимк.</em></button>
-          <button type="button" data-sys="micro" class="air"><i>4</i><div><h3>Мікроклімат</h3><p>Зволоження, датчики, автоматика</p></div><em>вимк.</em></button>
-          <button type="button" data-sys="park" class="air"><i>5</i><div><h3>Паркінг</h3><p>Витяжка вихлопних газів</p></div><em>вимк.</em></button>
+          <button type="button" data-sys="micro" class="air"><i>4</i><div><h3>Мікроклімат</h3><p>Повітряні завіси, зволоження, автоматика</p></div><em>вимк.</em></button>
+          <button type="button" data-sys="park" class="air"><i>5</i><div><h3>Паркінг</h3><p>Струменеві вентилятори, витяжка вихлопних газів</p></div><em>вимк.</em></button>
         </div>
       </div>
     </div>
@@ -285,8 +224,8 @@
       <h3><small>01</small>Досвід</h3>
       <ul class="facts">
         <li data-rise><b>З 2007 року</b><span>на ринку інженерних систем</span></li>
-        <li data-rise><b>Понад 20 років</b><span>досвіду команди</span></li>
-        <li data-rise><b>Понад 10 000</b><span>реалізованих проєктів</span></li>
+        <li data-rise><b>Понад <span data-count="20">20</span> років</b><span>досвіду команди</span></li>
+        <li data-rise><b>Понад <span data-count="10000" data-sep>10 000</span></b><span>реалізованих проєктів</span></li>
       </ul>
     </div>
     <div class="tr-part">
@@ -362,7 +301,8 @@
 </footer>
 <script src="vendor/gsap.min.js"></script>
 <script src="vendor/ScrollTrigger.min.js"></script>
-<script src="app.js?v=18"></script>
+<script src="wl.js?v=1"></script>
+<script src="app.js?v=21"></script>
 <script>if ('serviceWorker' in navigator && isSecureContext) navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' });</script>
 </body>
 </html>
