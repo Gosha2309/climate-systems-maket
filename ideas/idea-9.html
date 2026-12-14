@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ідея 9 · День сервісного інженера — Climate Systems</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&display=swap&subset=cyrillic">
+<link rel="stylesheet" href="style.css?v=23">
+<link rel="stylesheet" href="idea.css">
+<link rel="stylesheet" href="brand-icons.css">
+<style>
+/* One working day of a service engineer, hour by hour. A clock on the left follows the card you're looking at. */
+.day { display: grid; grid-template-columns: 280px 1fr; gap: clamp(32px, 5vw, 80px); align-items: start; }
+.clock { position: sticky; top: 100px; }
+.clock svg { width: 200px; height: 200px; display: block; }
+.clock .hand { transform-origin: 100px 100px; transition: transform 1s var(--ease); }
+.clock .t { font-size: 56px; font-weight: 800; letter-spacing: -.04em; margin-top: 18px; font-variant-numeric: tabular-nums; }
+.clock p { color: var(--mute); font-size: 15px; }
+.hrs { list-style: none; display: grid; gap: clamp(56px, 8vw, 110px); padding-bottom: 20vh; }
+.hrs li { display: grid; grid-template-columns: 1.2fr 1fr; gap: 28px; align-items: center; opacity: .35; transition: opacity .5s; }
+.hrs li.on { opacity: 1; }
+.hrs .v { aspect-ratio: 4 / 3; background: var(--soft); overflow: hidden; display: grid; place-items: center; }
+.hrs .v img { width: 100%; height: 100%; object-fit: cover; }
+.hrs .v i { display: block; width: 110px; height: 110px; color: var(--ink); }
+.hrs small { font-size: 13px; font-weight: 800; color: var(--red); letter-spacing: .1em; }
+.hrs h3 { font-size: 26px; letter-spacing: -.02em; margin: 6px 0 10px; }
+.hrs p { font-size: 16px; color: var(--mute); }
+@media (max-width: 900px) {
+  .day { grid-template-columns: 1fr; }
+  .clock { position: sticky; top: 56px; z-index: 3; background: #fff; display: flex; align-items: center; gap: 14px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .clock svg { width: 52px; height: 52px; } .clock .t { font-size: 28px; margin: 0; } .clock p { display: none; }
+  .hrs li { grid-template-columns: 1fr; opacity: 1; }
+}
+</style>
+</head>
+<body>
+<div class="idea-bar"><div class="wrap"><a href="ideas.html"><img src="img/logo-dark-bg.svg" alt="Climate Systems"></a><nav><a class="all" href="ideas.html">Усі ідеї</a><a href="idea-8.html" aria-label="Попередня ідея">←</a><b>9 / 16</b><a href="idea-10.html" aria-label="Наступна ідея">→</a></nav><span>Ідея 9 · День сервісного інженера</span></div></div>
+
+<section>
+  <div class="wrap">
+    <div class="head">
+      <div><h2>Один день сервісного інженера</h2></div>
+      <p>Що відбувається, коли ви замовили ТО: від виїзду зранку до звіту ввечері.</p>
+    </div>
+    <div class="day">
+      <div class="clock" aria-hidden="true">
+        <svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="94" fill="none" stroke="#e6e7e8" stroke-width="2"/>
+          <g id="marks"></g>
+          <line class="hand" id="hh" x1="100" y1="100" x2="100" y2="52" stroke="#353535" stroke-width="5" stroke-linecap="round"/>
+          <line class="hand" id="mh" x1="100" y1="100" x2="100" y2="24" stroke="#d0020c" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="100" cy="100" r="6" fill="#353535"/></svg>
+        <div class="t" id="t">08:00</div><p id="tp">Виїзд</p>
+      </div>
+      <ol class="hrs" id="hrs">
+        <li data-t="08:00"><div class="v"><i data-icon="phone"></i></div><div><small>08:00</small><h3>Виїзд</h3><p>Маршрут на день уже в телефоні. Дзвінок клієнту: «Будемо о дев'ятій».</p></div></li>
+        <li data-t="09:00"><div class="v"><img src="img/heatpump.webp" alt="Тепловий насос" loading="lazy"></div><div><small>09:00</small><h3>Діагностика</h3><p>Тиск, температура, струм, коди помилок. Усе записується в бланк обслуговування.</p></div></li>
+        <li data-t="11:00"><div class="v"><img src="img/ahu.webp" alt="Припливна установка" loading="lazy"></div><div><small>11:00</small><h3>Чистка й заміна фільтрів</h3><p>Припливна установка ЖК: фільтри, теплообмінник, дренаж.</p></div></li>
+        <li data-t="13:30"><div class="v"><img src="img/sto.webp" alt="Повітроводи під стелею" loading="lazy"></div><div><small>13:30</small><h3>Перевірка мереж</h3><p>Повітроводи, решітки, клапани — чи все працює так, як у проєкті.</p></div></li>
+        <li data-t="15:30"><div class="v"><img src="img/cooling.webp" alt="Холодильні машини на даху" loading="lazy"></div><div><small>15:30</small><h3>Аварійний виклик</h3><p>Холодильна машина на даху ТРЦ. Виїзд у межах договору, без черги.</p></div></li>
+        <li data-t="18:00"><div class="v"><i data-icon="doc"></i></div><div><small>18:00</small><h3>Звіт клієнту</h3><p>Що зроблено, що замінено, що варто запланувати. Фото до і після.</p></div></li>
+      </ol>
+    </div>
+    <p class="idea-note">Фото поки з бібліотеки; на сайті — справжній день одного з інженерів, у формі компанії.</p>
+  </div>
+</section>
+
+<script src="brand-icons.js"></script>
+<script>
+drawIcons();
+document.getElementById('marks').innerHTML = Array.from({ length: 12 }, (_, i) => `<line x1="100" y1="12" x2="100" y2="${i % 3 ? 20 : 26}" stroke="#a7a8aa" stroke-width="2" transform="rotate(${i * 30} 100 100)"/>`).join('');
+const lis = [...document.querySelectorAll('#hrs li')], t = document.getElementById('t'), tp = document.getElementById('tp');
+let turns = 0, last = 8;
+function setTime(s, name) {
+  const [h, m] = s.split(':').map(Number);
+  t.textContent = s; tp.textContent = name;
+  document.getElementById('hh').style.transform = `rotate(${(h % 12) * 30 + m / 2}deg)`;
+  document.getElementById('mh').style.transform = `rotate(${(h - 8) * 360 + m * 6}deg)`;
+}
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  lis.forEach(l => l.classList.toggle('on', l === e.target));
+  setTime(e.target.dataset.t, e.target.querySelector('h3').textContent);
+}), { rootMargin: '-45% 0px -45% 0px' });
+lis.forEach(l => io.observe(l));
+setTime('08:00', 'Виїзд'); lis[0].classList.add('on');
+</script>
+</body>
+</html>

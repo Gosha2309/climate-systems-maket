@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ідея 14 · Послуги списком — Climate Systems</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&display=swap&subset=cyrillic">
+<link rel="stylesheet" href="style.css?v=23">
+<link rel="stylesheet" href="idea.css">
+<style>
+/* Six services as one numbered list. Hover (or tap) opens a row: photo, three points of what is included. */
+.srv { list-style: none; border-top: 1px solid var(--ink); }
+.srv > li { border-bottom: 1px solid var(--line); }
+.srv button.row { all: unset; box-sizing: border-box; cursor: pointer; width: 100%; display: grid; grid-template-columns: 120px 1fr auto; align-items: center; gap: 24px; padding: 26px 0; }
+.srv button.row:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+.srv .no { font-size: clamp(40px, 4.4vw, 64px); font-weight: 800; letter-spacing: -.05em; line-height: 1; color: transparent; -webkit-text-stroke: 1.5px var(--calm); transition: color .4s, -webkit-text-stroke-color .4s; }
+.srv h3 { font-size: clamp(24px, 2.6vw, 38px); letter-spacing: -.025em; margin: 0; transition: transform .5s var(--ease); }
+.srv .pl { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); position: relative; transition: .4s var(--ease); }
+.srv .pl::before, .srv .pl::after { content: ""; position: absolute; left: 50%; top: 50%; width: 14px; height: 2px; background: var(--ink); transform: translate(-50%, -50%); transition: .4s var(--ease); }
+.srv .pl::after { transform: translate(-50%, -50%) rotate(90deg); }
+.srv .body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .6s var(--ease); }
+.srv .body > div { overflow: hidden; min-height: 0; }
+.srv .in { display: grid; grid-template-columns: 120px 1.1fr 1fr; gap: 24px; padding: 0 0 32px; }
+.srv .in img { grid-column: 2; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; clip-path: inset(0 0 100% 0); transition: clip-path .8s var(--ease) .1s; }
+.srv .txt { grid-column: 3; display: flex; flex-direction: column; gap: 14px; }
+.srv .txt p { font-size: 17px; }
+.srv .txt ul { list-style: none; display: grid; gap: 10px; margin: 4px 0 8px; }
+.srv .txt li { position: relative; padding-left: 22px; font-size: 15px; color: var(--ink); }
+.srv .txt li::before { content: ""; position: absolute; left: 0; top: .62em; width: 10px; height: 2px; background: var(--red); }
+.srv .txt a { font-weight: 700; font-size: 15px; color: var(--ink); box-shadow: inset 0 -2px 0 var(--red); align-self: start; }
+.srv > li.open .body { grid-template-rows: 1fr; }
+.srv > li.open .no { color: var(--red); -webkit-text-stroke-color: var(--red); }
+.srv > li.open h3 { transform: translateX(10px); }
+.srv > li.open .pl { background: var(--ink); border-color: var(--ink); transform: rotate(180deg); }
+.srv > li.open .pl::before { background: #fff; }
+.srv > li.open .pl::after { transform: translate(-50%, -50%) rotate(0); background: #fff; }
+.srv > li.open .in img { clip-path: inset(0); }
+@media (max-width: 900px) {
+  .srv h3 { min-width: 0; overflow-wrap: anywhere; font-size: 22px; }
+  .srv button.row { grid-template-columns: 64px 1fr auto; gap: 14px; padding: 20px 0; }
+  .srv .in { grid-template-columns: 1fr; gap: 16px; }
+  .srv .in img, .srv .txt { grid-column: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .srv * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="idea-bar"><div class="wrap"><a href="ideas.html"><img src="img/logo-dark-bg.svg" alt="Climate Systems"></a><nav><a class="all" href="ideas.html">Усі ідеї</a><a href="idea-13.html" aria-label="Попередня ідея">←</a><b>14 / 16</b><a href="idea-15.html" aria-label="Наступна ідея">→</a></nav><span>Ідея 14 · Послуги списком</span></div></div>
+
+<section>
+  <div class="wrap">
+    <div class="head">
+      <div><h2>Що ми робимо</h2></div>
+      <p>Шість послуг — від проєкту до обслуговування будівлі. Можна замовити весь цикл або один етап.</p>
+    </div>
+    <ol class="srv" id="svc">
+      <li class="open">
+        <button class="row" type="button" aria-expanded="true"><span class="no">01</span><h3>Проєктування</h3><span class="pl" aria-hidden="true"></span></button>
+        <div class="body"><div><div class="in"><img src="img/plant-room.webp" alt="Венткамера після монтажу" loading="lazy">
+          <div class="txt"><p>Проєктуємо інженерні системи або перевіряємо готовий проєкт до початку робіт.</p>
+          <ul><li>Вентиляція, кондиціювання, опалення, протидимний захист</li><li>Звірка проєкту з фактом на об'єкті</li><li>Підбір обладнання під бюджет і строки</li></ul>
+          <a href="index.html#start">Обговорити проєкт</a></div></div></div></div>
+      </li>
+      <li>
+        <button class="row" type="button" aria-expanded="false"><span class="no">02</span><h3>Монтаж</h3><span class="pl" aria-hidden="true"></span></button>
+        <div class="body"><div><div class="in"><img src="img/crane.webp" alt="Підйом обладнання краном" loading="lazy">
+          <div class="txt"><p>Власні бригади, навчені в компанії. Від квартири до житлового комплексу з паркінгом.</p>
+          <ul><li>Комплектація й закупівля під проєкт</li><li>Щомісячне приймання виконаних робіт</li><li>Проміжна здача по етапах</li></ul>
+          <a href="index.html#start">Розрахувати монтаж</a></div></div></div></div>
+      </li>
+      <li>
+        <button class="row" type="button" aria-expanded="false"><span class="no">03</span><h3>Пусконалагодження</h3><span class="pl" aria-hidden="true"></span></button>
+        <div class="body"><div><div class="in"><img src="img/ahu.webp" alt="Припливна установка" loading="lazy">
+          <div class="txt"><p>Запускаємо системи й доводимо їх до проєктних параметрів.</p>
+          <ul><li>Перевірка працездатності кожної системи</li><li>Налаштування автоматики</li><li>Навчання персоналу замовника</li></ul>
+          <a href="index.html#start">Замовити ПНР</a></div></div></div></div>
+      </li>
+      <li>
+        <button class="row" type="button" aria-expanded="false"><span class="no">04</span><h3>Сервіс і ТО</h3><span class="pl" aria-hidden="true"></span></button>
+        <div class="body"><div><div class="in"><img src="img/heatpump.webp" alt="Тепловий насос" loading="lazy">
+          <div class="txt"><p>Планове обслуговування за договором і ремонт, коли щось зламалось.</p>
+          <ul><li>Графік ТО під сезон</li><li>Чистка, дезінфекція, заміна фільтрів</li><li>Виїзд на аварію</li></ul>
+          <a href="index.html#start">Записатися на ТО</a></div></div></div></div>
+      </li>
+      <li>
+        <button class="row" type="button" aria-expanded="false"><span class="no">05</span><h3>Технічний аудит</h3><span class="pl" aria-hidden="true"></span></button>
+        <div class="body"><div><div class="in"><img src="img/cooling.webp" alt="Холодильні машини на даху" loading="lazy">
+          <div class="txt"><p>Перевіряємо системи, які працюють роками, — свої й чужі.</p>
+          <ul><li>Стан обладнання й мереж</li><li>Де втрачається енергія</li><li>Що оновити і в якому порядку</li></ul>
+          <a href="index.html#start">Замовити аудит</a></div></div></div></div>
+      </li>
+      <li>
+        <button class="row" type="button" aria-expanded="false"><span class="no">06</span><h3>Facility Management</h3><span class="pl" aria-hidden="true"></span></button>
+        <div class="body"><div><div class="in"><img src="img/lift.webp" alt="Монтаж установки на дах" loading="lazy">
+          <div class="txt"><p>Беремо на себе інженерне обслуговування всієї будівлі.</p>
+          <ul><li>Чергові інженери на об'єкті</li><li>Усі інженерні системи будівлі</li><li>Звітність для власника</li></ul>
+          <a href="index.html#start">Обговорити будівлю</a></div></div></div></div>
+      </li>
+    </ol>
+    <p class="idea-note">На комп'ютері рядок відкривається при наведенні, на телефоні — дотиком. Фото поки приклади.</p>
+  </div>
+</section>
+
+<script>
+const items = [...document.querySelectorAll('#svc > li')];
+const open = li => items.forEach(x => { const on = x === li; x.classList.toggle('open', on); x.querySelector('.row').setAttribute('aria-expanded', on); });
+const hover = matchMedia('(hover: hover) and (min-width: 901px)');
+items.forEach(li => {
+  li.querySelector('.row').addEventListener('click', () => open(li.classList.contains('open') && !hover.matches ? null : li));
+  li.addEventListener('mouseenter', () => hover.matches && open(li));
+});
+</script>
+</body>
+</html>

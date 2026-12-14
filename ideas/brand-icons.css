@@ -1,0 +1,57 @@
+/* Motion for the brand-book icons. Slow, calm, never blinking. Hover (on the card) speeds it up a little. */
+.bi { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+.bi * { transform-box: view-box; }
+
+/* conditioner: air flows down from the unit */
+.bi-ac .air path { animation: bi-blow 2.6s ease-in-out infinite; }
+.bi-ac .air path:nth-child(2) { animation-delay: .2s; } .bi-ac .air path:nth-child(3) { animation-delay: .4s; }
+.bi-ac .air path:nth-child(4) { animation-delay: .6s; } .bi-ac .air path:nth-child(5) { animation-delay: .8s; }
+@keyframes bi-blow { 0% { transform: translateY(-3px); opacity: 0; } 35% { opacity: 1; } 100% { transform: translateY(4px); opacity: 0; } }
+/* ventilation: the pinwheel turns */
+.bi-vent .fan { transform-origin: 24px 24px; animation: bi-spin 4s linear infinite; }
+@keyframes bi-spin { to { transform: rotate(360deg); } }
+/* heating: warm waves drift inside the house */
+.bi-heat .waves path { animation: bi-drift 3s ease-in-out infinite alternate; }
+.bi-heat .waves path:nth-child(2) { animation-delay: -1s; } .bi-heat .waves path:nth-child(3) { animation-delay: -2s; }
+@keyframes bi-drift { from { transform: translateX(-2.5px); } to { transform: translateX(2.5px); } }
+/* microclimate: the thermometer settles, the point goes round the dial */
+.bi-micro .merc { stroke-dasharray: 9; animation: bi-merc 4s ease-in-out infinite alternate; stroke-width: 2.2; }
+@keyframes bi-merc { from { stroke-dashoffset: 6; } to { stroke-dashoffset: 0; } }
+.bi-micro .dot { transform-origin: 28px 28px; animation: bi-spin 6s linear infinite; }
+/* services: the two tools work against each other */
+.bi-tools .wrench { transform-origin: 24px 24px; animation: bi-rock 2.4s ease-in-out infinite alternate; }
+.bi-tools .driver { transform-origin: 24px 24px; animation: bi-rock 2.4s ease-in-out infinite alternate-reverse; }
+@keyframes bi-rock { from { transform: rotate(-7deg); } to { transform: rotate(7deg); } }
+/* solutions: the tick draws itself */
+.bi-check .tick, .bi-doc .tick { stroke-dasharray: 22; animation: bi-draw 3.2s ease-in-out infinite; }
+@keyframes bi-draw { 0%, 15% { stroke-dashoffset: 22; } 55%, 85% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -22; } }
+/* consultation: words appear in the bubble */
+.bi-consult .l1, .bi-consult .l2 { stroke-dasharray: 9; animation: bi-type 3s ease-in-out infinite; }
+.bi-consult .l2 { animation-delay: .4s; }
+@keyframes bi-type { 0%, 10% { stroke-dashoffset: 9; } 45%, 80% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 9; } }
+.bi-consult .bubble { transform-origin: 27px 23px; animation: bi-pop 3s ease-in-out infinite; }
+@keyframes bi-pop { 0%, 100% { transform: scale(.94); } 30% { transform: scale(1); } }
+/* service: two gears in mesh */
+.bi-service .g1 { transform-origin: 19px 21px; animation: bi-spin 7s linear infinite; }
+.bi-service .g2 { transform-origin: 34px 34px; animation: bi-spin 4.4s linear infinite reverse; }
+/* corporate clients: windows come on, the tree sways */
+.bi-corp .win { animation: bi-glow 3.4s ease-in-out infinite; }
+@keyframes bi-glow { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+.bi-corp .tree { transform-origin: 10px 42px; animation: bi-rock 3s ease-in-out infinite alternate; }
+/* private clients: two people nod to each other */
+.bi-people .p1 { animation: bi-bob 2.8s ease-in-out infinite; }
+.bi-people .p2 { animation: bi-bob 2.8s ease-in-out infinite; animation-delay: -1.4s; }
+@keyframes bi-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.8px); } }
+/* extra icons in the same drawing for the route: phone rings, document fills, box is taped, needle settles */
+.bi-phone .ring { animation: bi-glow 1.6s ease-in-out infinite; }
+.bi-doc .lines path { stroke-dasharray: 15; animation: bi-type 3.2s ease-in-out infinite; }
+.bi-doc .lines path:nth-child(2) { animation-delay: .3s; } .bi-doc .lines path:nth-child(3) { animation-delay: .6s; }
+.bi-box .tape { stroke-dasharray: 26; animation: bi-draw 3.4s ease-in-out infinite; }
+.bi-gauge .needle { transform-origin: 24px 34px; animation: bi-needle 3.6s cubic-bezier(.3,1.6,.5,1) infinite alternate; }
+@keyframes bi-needle { from { transform: rotate(-80deg); } to { transform: rotate(0deg); } }
+
+/* pointing at a card speeds up what turns */
+li:hover .bi-vent .fan { animation-duration: 1.1s; }
+li:hover .bi-service .g1 { animation-duration: 2s; } li:hover .bi-service .g2 { animation-duration: 1.25s; }
+li:hover .bi-micro .dot { animation-duration: 1.6s; }
+@media (prefers-reduced-motion: reduce) { .bi * { animation: none !important; } }

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ідея 8 · Живі іконки з бренд-буку — Climate Systems</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&display=swap&subset=cyrillic">
+<link rel="stylesheet" href="style.css?v=23">
+<link rel="stylesheet" href="idea.css">
+<link rel="stylesheet" href="brand-icons.css">
+<style>
+/* The brand-book icons, thin and grey as the book shows them, each moving the way its subject works */
+.ico { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); list-style: none; }
+.ico.four { grid-template-columns: repeat(4, 1fr); }
+.ico li { background: #fff; padding: 40px 24px 30px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 18px; transition: background .4s; cursor: default; }
+.ico li:hover { background: var(--soft); }
+.ico i { display: block; width: 76px; height: 76px; color: var(--calm); transition: color .4s; }
+.ico li:hover i { color: var(--ink); }
+.ico li.h:hover i { color: var(--red); } .ico li.c:hover i { color: var(--blue); }
+.ico b { font-size: 17px; line-height: 1.3; }
+.ico span { color: var(--mute); font-size: 14px; margin-top: -10px; }
+.grp-t { margin: 56px 0 18px; }
+.orig { margin-top: 48px; display: grid; grid-template-columns: 200px 1fr; gap: 24px; align-items: center; padding-top: 28px; border-top: 1px solid var(--line); }
+.orig p { font-size: 14px; color: var(--mute); }
+.orig div { display: grid; gap: 8px; }
+.orig img { width: 100%; max-width: 760px; border: 1px solid var(--line); }
+/* the same icons in a dark band */
+.dk { background: var(--night); color: #fff; }
+.dk .head p { color: #9c9da0; }
+.dk .ico { background: #2c2d30; border-color: #2c2d30; }
+.dk .ico li { background: var(--night); }
+.dk .ico li:hover { background: var(--night2); }
+.dk .ico i { color: #8a8b8e; } .dk .ico li:hover i { color: #fff; }
+.dk .ico li.h:hover i { color: #ff4d55; } .dk .ico li.c:hover i { color: #4cb8ff; }
+.dk .ico span { color: #9c9da0; }
+@media (max-width: 1000px) { .ico, .ico.four { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 600px) { .ico, .ico.four { grid-template-columns: 1fr 1fr; } .ico li { padding: 28px 12px 22px; } .ico i { width: 60px; height: 60px; } .orig { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="idea-bar"><div class="wrap"><a href="ideas.html"><img src="img/logo-dark-bg.svg" alt="Climate Systems"></a><nav><a class="all" href="ideas.html">Усі ідеї</a><a href="idea-7.html" aria-label="Попередня ідея">←</a><b>8 / 16</b><a href="idea-9.html" aria-label="Наступна ідея">→</a></nav><span>Ідея 8 · Живі іконки з бренд-буку</span></div></div>
+
+<section>
+  <div class="wrap">
+    <div class="head">
+      <div><h2>Чим займаємось</h2></div>
+      <p>Іконки з бренд-буку компанії, перемальовані у вектор. Кожна рухається так, як працює її система: кондиціонер дме, вентилятор крутиться, хвилі тепла пливуть у будинку.</p>
+    </div>
+    <span class="caps">Системи й послуги</span>
+    <ul class="ico" style="margin-top:16px">
+      <li class="c"><i data-icon="ac"></i><b>Кондиціювання</b><span>Від спліт-систем до VRF і чилерів</span></li>
+      <li><i data-icon="vent"></i><b>Вентиляція</b><span>Приплив і витяжка з рекуперацією</span></li>
+      <li class="h"><i data-icon="heat"></i><b>Опалення</b><span>Теплові насоси, тепла підлога</span></li>
+      <li class="c"><i data-icon="micro"></i><b>Мікроклімат</b><span>Зволоження, очищення, автоматика</span></li>
+      <li><i data-icon="tools"></i><b>Послуги</b><span>Проєкт, монтаж, пусконалагодження</span></li>
+      <li><i data-icon="check"></i><b>Рішення</b><span>Під конкретну будівлю й бюджет</span></li>
+    </ul>
+    <span class="caps grp-t" style="display:block">Для кого</span>
+    <ul class="ico four">
+      <li><i data-icon="consult"></i><b>Безкоштовна консультація</b><span>Інженер підкаже рішення до початку робіт</span></li>
+      <li><i data-icon="service"></i><b>Сервісне обслуговування</b><span>Планове ТО, ремонт, договір</span></li>
+      <li><i data-icon="corp"></i><b>Корпоративним замовникам</b><span>ЖК, ТРЦ, офіси, виробництва</span></li>
+      <li><i data-icon="people"></i><b>Приватним замовникам</b><span>Квартири й приватні будинки</span></li>
+    </ul>
+    <div class="orig">
+      <p>Оригінал у бренд-буку 2018, сторінка «04 Іконки». Малюнок той самий — додано лише рух.</p>
+      <div><img src="img/bb-icons.webp" alt="Іконки з бренд-буку: кондиціонери, вентиляція, опалення, мікроклімат, послуги, рішення"><img src="img/bb-icons2.webp" alt="Іконки з бренд-буку: консультація, сервіс, корпоративним і приватним замовникам"></div>
+    </div>
+  </div>
+</section>
+
+<section class="dk">
+  <div class="wrap">
+    <div class="head">
+      <div><h2>На темному тлі</h2></div>
+      <p>Так іконки виглядатимуть у темних блоках сайту. Наведіть курсор — іконка засвітиться кольором бренду.</p>
+    </div>
+    <ul class="ico" id="dk"></ul>
+    <p class="idea-note" style="color:#8a8b8e">Якщо в телефоні ввімкнено «менше руху», іконки стоять нерухомо.</p>
+  </div>
+</section>
+<script src="brand-icons.js"></script>
+<script>
+document.getElementById('dk').innerHTML = document.querySelector('.ico').innerHTML;
+drawIcons();
+</script>
+</body>
+</html>

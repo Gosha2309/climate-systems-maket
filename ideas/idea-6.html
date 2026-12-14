@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ідея 6 · Тепловізор до і після — Climate Systems</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&display=swap&subset=cyrillic">
+<link rel="stylesheet" href="style.css?v=23">
+<link rel="stylesheet" href="idea.css">
+<style>
+/* A thermal camera view of one room: cold corners before, even warmth after. Drag the handle. */
+.th { background: var(--night); color: #fff; }
+.th .head p { color: #9c9da0; }
+.ba { position: relative; aspect-ratio: 16 / 9; max-height: 74vh; width: 100%; overflow: hidden; user-select: none; touch-action: pan-y; cursor: ew-resize; }
+.ba canvas { position: absolute; inset: -3%; width: 106%; height: 106%; filter: blur(5px); }
+.ba .after { clip-path: inset(0 0 0 var(--x, 50%)); }
+.ba .hd { position: absolute; top: 0; bottom: 0; left: var(--x, 50%); width: 2px; margin-left: -1px; background: #fff; }
+.ba .hd::after { content: "⟷"; position: absolute; top: 50%; left: 50%; width: 52px; height: 52px; margin: -26px; border-radius: 50%; background: #fff; color: var(--night); display: grid; place-items: center; font-size: 20px; font-weight: 800; }
+.ba .lb { position: absolute; top: 16px; font-size: 12px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; background: rgba(18,19,20,.7); padding: 7px 10px; }
+.ba .lb.l { left: 16px; } .ba .lb.r { right: 16px; }
+.ba input { position: absolute; inset: 0; opacity: 0; cursor: ew-resize; width: 100%; height: 100%; margin: 0; }
+.legend { display: flex; align-items: center; gap: 12px; margin-top: 18px; font-size: 13px; color: #9c9da0; }
+.legend i { flex: 0 0 220px; height: 8px; background: linear-gradient(90deg, #1b2a8f, #1ca2fa, #3fd0a0, #f5e04a, #f08a24, #d0020c); }
+.pts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 40px; }
+.pts b { display: block; font-size: 17px; margin-bottom: 6px; }
+.pts p { font-size: 15px; color: #9c9da0; }
+@media (max-width: 900px) { .pts { grid-template-columns: 1fr; } .ba { aspect-ratio: 4 / 3; } .legend i { flex-basis: 120px; } }
+</style>
+</head>
+<body>
+<div class="idea-bar"><div class="wrap"><a href="ideas.html"><img src="img/logo-dark-bg.svg" alt="Climate Systems"></a><nav><a class="all" href="ideas.html">Усі ідеї</a><a href="idea-5.html" aria-label="Попередня ідея">←</a><b>6 / 16</b><a href="idea-7.html" aria-label="Наступна ідея">→</a></nav><span>Ідея 6 · Тепловізор до і після</span></div></div>
+
+<section class="th">
+  <div class="wrap">
+    <div class="head">
+      <div><h2>Холодний кут — до і після</h2></div>
+      <p>Так кімнату бачить тепловізор. Ліворуч — до налаштування опалення й вентиляції, праворуч — після. Потягніть повзунок.</p>
+    </div>
+    <div class="ba" id="ba">
+      <canvas id="c0"></canvas><canvas id="c1" class="after"></canvas>
+      <span class="hd"></span><span class="lb l">До · 14°</span><span class="lb r">Після · 21°</span>
+      <input type="range" min="0" max="100" value="50" aria-label="Межа до і після">
+    </div>
+    <div class="legend"><span>холодно</span><i></i><span>тепло</span></div>
+    <div class="pts">
+      <div><b>Що знайшли</b><p>Промерзання кута й укосів, протяг від вікна, радіатор віддає тепло нерівно.</p></div>
+      <div><b>Що зробили</b><p>Балансування опалення, приплив з підігрівом, перенесення решітки.</p></div>
+      <div><b>Що отримав замовник</b><p>Рівна температура по кімнаті, без конденсату й плісняви в кутах.</p></div>
+    </div>
+    <p class="idea-note" style="color:#8a8b8e">Тепловізійні кадри намальовано для демо. На сайті — справжні знімки з аудиту одного об'єкта.</p>
+  </div>
+</section>
+
+<script>
+// thermal palette, cold to hot
+const pal = [[27, 42, 143], [28, 162, 250], [63, 208, 160], [245, 224, 74], [240, 138, 36], [208, 2, 12]];
+const col = t => { t = Math.max(0, Math.min(.999, t)) * (pal.length - 1); const i = t | 0, f = t - i, a = pal[i], b = pal[i + 1]; return a.map((v, k) => v + (b[k] - v) * f); };
+function paint(cv, after) {
+  const W = 320, H = 180; cv.width = W; cv.height = H;
+  const x = cv.getContext('2d'), img = x.createImageData(W, H);
+  for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {
+    const u = i / W, v = j / H;
+    let t = after ? .62 : .5;                                         // room temperature
+    const corner = Math.exp(-((u - 1) ** 2 / .02 + (v) ** 2 / .05));   // top-right corner
+    const floorC = Math.exp(-((v - 1) ** 2) / .01);                    // floor line
+    const win = (u > .18 && u < .48 && v > .14 && v < .62) ? 1 : 0;    // window
+    const frame = (u > .16 && u < .5 && v > .12 && v < .64) && !win ? 1 : 0;
+    const rad = (u > .2 && u < .46 && v > .72 && v < .84) ? 1 : 0;     // radiator under it
+    t -= after ? corner * .08 + floorC * .05 : corner * .45 + floorC * .25;
+    if (win) t = after ? .4 + v * .08 : .12 + v * .1;
+    if (frame) t -= after ? .04 : .28;
+    if (rad) t = after ? .9 - Math.abs(u - .33) * .3 : .95 - (u - .2) * 1.6;
+    t += (Math.sin(i * .9 + j * .7) + Math.sin(i * .23 - j * .41)) * .008;
+    const c = col(t), p = (j * W + i) * 4;
+    img.data[p] = c[0]; img.data[p + 1] = c[1]; img.data[p + 2] = c[2]; img.data[p + 3] = 255;
+  }
+  x.putImageData(img, 0, 0);
+}
+paint(document.getElementById('c0'), false);
+paint(document.getElementById('c1'), true);
+const ba = document.getElementById('ba'), rng = ba.querySelector('input');
+rng.addEventListener('input', () => ba.style.setProperty('--x', rng.value + '%'));
+</script>
+</body>
+</html>

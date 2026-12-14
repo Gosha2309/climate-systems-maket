@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ідея 2 · Увесь шлях об'єкта — Climate Systems</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&display=swap&subset=cyrillic">
+<link rel="stylesheet" href="style.css?v=23">
+<link rel="stylesheet" href="idea.css">
+<link rel="stylesheet" href="brand-icons.css">
+<style>
+/* The whole way of one object, from the first call to service years later: a line from hot red to cold blue
+   that you travel along while scrolling. Eleven stops, each with who does it. */
+.route { background: var(--night); color: #fff; padding: clamp(80px, 9vw, 130px) 0 0; }
+.route .head p { color: #9c9da0; }
+.rt { position: relative; }
+.rt-pin { position: sticky; top: 56px; height: calc(100vh - 56px); overflow: hidden; display: flex; flex-direction: column; justify-content: center; }
+.rt-meta { display: flex; justify-content: space-between; align-items: end; padding: 0 var(--gut); max-width: var(--wrap); margin: 0 auto 26px; width: 100%; }
+.rt-count { font-size: clamp(56px, 6vw, 96px); font-weight: 800; letter-spacing: -.05em; line-height: .85; font-variant-numeric: tabular-nums; }
+.rt-count small { font-size: .32em; color: #6e6f72; letter-spacing: 0; margin-left: 6px; }
+.rt-phase { text-align: right; }
+.rt-phase b { display: block; font-size: 15px; }
+.rt-phase span { font-size: 13px; color: #8a8b8e; }
+.rt-track { display: flex; gap: 28px; padding: 0 var(--gut) 0 calc(50vw - 9px); will-change: transform; position: relative; }
+.rt-line { position: absolute; left: 0; top: 8px; width: 100%; height: 2px; background: #2c2d30; }
+.rt-line i { position: absolute; inset: 0; background: linear-gradient(90deg, var(--red), #a7a8aa 50%, var(--blue)); transform-origin: left; transform: scaleX(0); }
+.stop { position: relative; flex: none; width: 340px; padding-top: 36px; opacity: .38; transition: opacity .5s; }
+.stop.on, .stop.past { opacity: 1; }
+.stop::before { content: ""; position: absolute; left: 0; top: 0; width: 18px; height: 18px; border-radius: 50%; background: var(--night); border: 2px solid #4a4b4e; transition: .4s; }
+.stop.past::before, .stop.on::before { border-color: #fff; background: #fff; }
+.stop.on::before { box-shadow: 0 0 0 8px rgba(255,255,255,.12); }
+.stop .vis { height: 200px; background: var(--night2); position: relative; overflow: hidden; display: grid; place-items: center; }
+.stop .vis img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.08); transition: transform 1.4s var(--ease); }
+.stop.on .vis img { transform: none; }
+.stop .vis i { display: block; width: 92px; height: 92px; color: #c9cacc; }
+.stop .vis .tag { position: absolute; left: 12px; top: 12px; width: 44px; height: 44px; padding: 8px; background: rgba(18,19,20,.75); backdrop-filter: blur(6px); color: #fff; }
+.stop small { display: block; margin: 18px 0 6px; font-size: 12px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: #8a8b8e; }
+.stop h3 { font-size: 26px; letter-spacing: -.02em; margin-bottom: 10px; }
+.stop p { font-size: 15px; color: #c9cacc; line-height: 1.5; }
+.stop .who { display: inline-block; margin-top: 14px; font-size: 12px; font-weight: 700; padding: 5px 10px; border: 1px solid #3a3b3e; border-radius: 99px; color: #e6e7e8; }
+.stop.end { width: 300px; }
+.stop.end .vis { background: linear-gradient(135deg, rgba(208,2,12,.25), rgba(28,162,250,.25)); }
+.stop.end .vis b { font-size: 64px; font-weight: 800; letter-spacing: -.04em; }
+.rt-mid { position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; margin-left: -.5px; background: linear-gradient(transparent, rgba(255,255,255,.18) 20%, rgba(255,255,255,.18) 80%, transparent); pointer-events: none; }
+.rt-hint { text-align: center; font-size: 13px; color: #6e6f72; margin-top: 28px; }
+@media (max-width: 900px) {
+  .rt-mid { display: none; }
+  .rt { height: auto !important; }
+  .rt-pin { position: static; height: auto; display: block; overflow: visible; padding-bottom: 60px; }
+  .rt-meta, .rt-hint { display: none; }
+  .rt-track { display: grid; gap: 0; transform: none !important; padding: 0 var(--gut) 0 calc(var(--gut) + 34px); }
+  .rt-line { left: calc(var(--gut) + 8px); right: auto; top: 0; bottom: 0; width: 2px; height: auto; }
+  .rt-line i { transform: none; background: linear-gradient(var(--red), #a7a8aa 50%, var(--blue)); }
+  .stop { width: auto !important; opacity: 1; padding: 0 0 44px; }
+  .stop::before { left: -34px; top: 4px; border-color: #fff; background: var(--night); }
+  .stop .vis { height: 180px; }
+}
+</style>
+</head>
+<body>
+<div class="idea-bar"><div class="wrap"><a href="ideas.html"><img src="img/logo-dark-bg.svg" alt="Climate Systems"></a><nav><a class="all" href="ideas.html">Усі ідеї</a><a href="idea-1.html" aria-label="Попередня ідея">←</a><b>2 / 16</b><a href="idea-3.html" aria-label="Наступна ідея">→</a></nav><span>Ідея 2 · Увесь шлях об'єкта</span></div></div>
+
+<section class="route">
+  <div class="wrap">
+    <div class="head">
+      <div><h2>Від дзвінка до сервісу через роки</h2></div>
+      <p>Увесь шлях складного об'єкта — ЖК, ТРЦ, офісу. Одинадцять кроків, і на кожному відомо, хто відповідає. Гортайте.</p>
+    </div>
+  </div>
+  <div class="rt" id="rt">
+    <div class="rt-pin">
+      <div class="rt-meta">
+        <div class="rt-count"><span id="n">01</span><small>/ 11</small></div>
+        <div class="rt-phase"><b id="ph">Знайомство</b><span id="phs">кроки 1–3 · безкоштовно</span></div>
+      </div>
+      <div style="position:relative"><span class="rt-mid" aria-hidden="true"></span>
+      <div class="rt-track" id="track">
+        <div class="rt-line"><i id="fill"></i></div>
+        <article class="stop" data-ph="0"><div class="vis"><i data-icon="phone"></i></div><small>Крок 01</small><h3>Заявка</h3><p>Телефонуєте або залишаєте заявку на сайті. Розповідаєте про об'єкт: що будуєте, яка площа, які системи потрібні.</p><span class="who">Менеджер</span></article>
+        <article class="stop" data-ph="0"><div class="vis"><i data-icon="consult"></i></div><small>Крок 02</small><h3>Виїзд інженера</h3><p>Інженер приїжджає на об'єкт або вивчає проєкт, якщо він уже є. Консультація безкоштовна.</p><span class="who">Інженер</span></article>
+        <article class="stop" data-ph="0"><div class="vis"><i data-icon="doc"></i></div><small>Крок 03</small><h3>Пропозиція</h3><p>Рішення, строки й вартість — письмово. Можна замовити весь цикл або окремий етап.</p><span class="who">Інженер · менеджер</span></article>
+        <article class="stop" data-ph="1"><div class="vis"><img src="img/plant-room.webp" alt="Венткамера" loading="lazy"><i class="tag" data-icon="check"></i></div><small>Крок 04</small><h3>Проєкт</h3><p>Проєктуємо або коригуємо готовий проєкт. На об'єкті звіряємо проєкт з фактом і складаємо замірний бланк — до початку робіт.</p><span class="who">Проєктний відділ</span></article>
+        <article class="stop" data-ph="1"><div class="vis"><img src="img/warehouse.webp" alt="Склад обладнання" loading="lazy"><i class="tag" data-icon="box"></i></div><small>Крок 05</small><h3>Комплектація</h3><p>Техкарта, закупівля матеріалів і обладнання точно під проєкт — без простою бригади.</p><span class="who">Постачання</span></article>
+        <article class="stop" data-ph="1"><div class="vis"><img src="img/crane.webp" alt="Монтаж краном" loading="lazy"><i class="tag" data-icon="tools"></i></div><small>Крок 06</small><h3>Монтаж</h3><p>Власні бригади, навчені в компанії. Щомісяця приймаємо виконане за кількістю й якістю.</p><span class="who">Бригади · керівник монтажу</span></article>
+        <article class="stop" data-ph="1"><div class="vis"><img src="img/lift.webp" alt="Підйом установки" loading="lazy"><i class="tag" data-icon="check"></i></div><small>Крок 07</small><h3>Проміжна здача</h3><p>Показуємо замовнику виконане по етапах, а не лише в кінці. Додаткові обсяги погоджуємо одразу.</p><span class="who">Керівник монтажу</span></article>
+        <article class="stop" data-ph="2"><div class="vis"><img src="img/ahu.webp" alt="Припливна установка" loading="lazy"><i class="tag" data-icon="gauge"></i></div><small>Крок 08</small><h3>Пусконалагодження</h3><p>Запускаємо кожну систему, перевіряємо працездатність, налаштовуємо автоматику, навчаємо персонал.</p><span class="who">Інженери ПНР</span></article>
+        <article class="stop" data-ph="2"><div class="vis"><img src="img/wl-night.webp" alt="ЖК White Lines вночі" loading="lazy"><i class="tag" data-icon="doc"></i></div><small>Крок 09</small><h3>Здача об'єкта</h3><p>Виконавчі схеми й договір на обслуговування — разом зі здачею. Будинок живе, системи працюють.</p><span class="who">Керівник проєкту</span></article>
+        <article class="stop" data-ph="3"><div class="vis"><img src="img/heatpump.webp" alt="Тепловий насос" loading="lazy"><i class="tag" data-icon="service"></i></div><small>Крок 10</small><h3>Сервіс</h3><p>Планове ТО, чистка, ремонт. Сервіс — окремий напрям компанії, а не підрядник.</p><span class="who">Сервісна служба</span></article>
+        <article class="stop" data-ph="3"><div class="vis"><img src="img/cooling.webp" alt="Холодильні машини на даху" loading="lazy"><i class="tag" data-icon="micro"></i></div><small>Крок 11</small><h3>Технічний аудит</h3><p>Через роки перевіряємо системи й кажемо, що оновити, де зекономити. Робимо аудит і для чужих систем.</p><span class="who">Інженер</span></article>
+        <article class="stop end" data-ph="3"><div class="vis"><b>+22°</b></div><small>Результат</small><h3>Комфорт роками</h3><p>Одна команда від першого дзвінка до сервісу — без передачі об'єкта з рук у руки.</p></article>
+      </div>
+      </div>
+      <p class="rt-hint">Гортайте вниз — шлях іде вбік</p>
+    </div>
+  </div>
+  <div class="wrap"><p class="idea-note" style="color:#8a8b8e;padding-bottom:80px">Кроки — з розповіді Едуарда про процес на об'єкті. Фото поки приклади; на сайті — з одного вашого об'єкта.</p></div>
+</section>
+
+<script src="brand-icons.js"></script>
+<script>
+drawIcons();
+// Vertical scroll moves the route sideways: the section is as tall as the track is wide
+const rt = document.getElementById('rt'), track = document.getElementById('track'), fill = document.getElementById('fill');
+const stops = [...track.querySelectorAll('.stop')];
+const n = document.getElementById('n'), ph = document.getElementById('ph'), phs = document.getElementById('phs');
+const PH = [['Знайомство', 'кроки 1–3 · безкоштовно'], ['Будівництво', 'кроки 4–7'], ['Запуск', 'кроки 8–9'], ['Життя будинку', 'кроки 10–11 · роками']];
+const wide = matchMedia('(min-width: 901px)');
+// The reading point is where step 01 rests; every step slides into it in turn, the last one included
+let span = 0, x0 = 0, H = 0;
+const size = () => {
+  if (!wide.matches) { rt.style.height = ''; return; }
+  fill.parentNode.style.width = '';
+  fill.parentNode.style.width = track.scrollWidth + 'px';
+  x0 = stops[0].offsetLeft;
+  span = stops[stops.length - 1].offsetLeft - x0;
+  H = span * 1.15 + innerHeight * .5;          // scroll distance, with a short pause at both ends
+  rt.style.height = (H + innerHeight - 56) + 'px';
+};
+const tick = () => {
+  if (!wide.matches) return;
+  const r = rt.getBoundingClientRect();
+  const raw = Math.min(1, Math.max(0, (56 - r.top) / H));
+  const p = Math.min(1, Math.max(0, (raw - .06) / .88));
+  const at = x0 + p * span;
+  track.style.transform = `translateX(${-p * span}px)`;
+  fill.style.transform = `scaleX(${(at + 9) / fill.parentNode.offsetWidth})`;
+  let k = 0;
+  stops.forEach((s, i) => { if (s.offsetLeft <= at + 120) k = i; });
+  stops.forEach((s, i) => { s.classList.toggle('on', i === k); s.classList.toggle('past', i < k); });
+  n.textContent = String(Math.min(11, k + 1)).padStart(2, '0');
+  const P = PH[stops[k].dataset.ph]; ph.textContent = P[0]; phs.textContent = P[1];
+};
+size(); tick();
+addEventListener('resize', () => { size(); tick(); });
+addEventListener('scroll', tick, { passive: true });
+</script>
+</body>
+</html>
