@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ідея 7 · +22° від справжньої погоди — Climate Systems</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="style.css?v=24">
+<link rel="stylesheet" href="idea.css">
+<style>
+/* the real Kyiv weather sets the slider; a pulsing dot says it is live */
+.live-w { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; font-size: 14px; color: var(--mute); }
+.live-w i { width: 8px; height: 8px; border-radius: 50%; background: #6e6f72; flex: none; }
+.live-w.ok i { background: #4cc38a; box-shadow: 0 0 0 0 rgba(76,195,138,.6); animation: lw 2s infinite; }
+@keyframes lw { to { box-shadow: 0 0 0 10px rgba(76,195,138,0); } }
+.live-w b { color: var(--ink); }
+.live-w button { all: unset; cursor: pointer; font-size: 13px; font-weight: 700; color: var(--ink); border-bottom: 1px solid var(--calm); margin-left: auto; }
+.live-w button[hidden] { display: none; }
+.live-w button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .live-w.ok i { animation: none; } }
+</style>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="img/icon.png">
+<meta name="theme-color" content="#121314">
+<meta name="apple-mobile-web-app-capable" content="yes">
+</head>
+<body>
+<div class="top" hidden></div>
+<div class="idea-bar"><div class="wrap"><a href="ideas.html"><img src="img/logo-dark-bg.svg" alt="Climate Systems"></a><nav><a class="all" href="ideas.html">Усі ідеї</a><a href="idea-6.html" aria-label="Попередня ідея">←</a><b>7 / 16</b><a href="idea-8.html" aria-label="Наступна ідея">→</a></nav><span>Ідея 7 · Жива погода в +22°</span></div></div>
+<main>
+<section class="plus22" id="plus22">
+  <div class="wrap">
+    <div class="head">
+      <div><h2>Усередині завжди +22°</h2></div>
+      <p>ЖК White Lines у розрізі. Повзунок уже стоїть на погоді, яка зараз у Києві. Посуньте його — і подивіться, як працює кожна система.</p>
+    </div>
+    <div class="p22">
+      <div class="stage" id="stage">
+        <div class="cut wl" id="cut" role="img" aria-label="ЖК White Lines у розрізі вночі: геотермальні зонди й тепловий насос, тепла підлога й радіатори, VRF-кондиціювання, приплив і витяжка з рекуператорами на даху, вентиляція паркінгу">
+          <img src="img/wl-cut.webp" alt="" width="1200" height="1500" decoding="async">
+          <canvas width="1200" height="1500" aria-hidden="true"></canvas>
+          <div class="marks" aria-hidden="true">
+            <span data-m="heat" style="left:32.4%;top:84.3%"><i>1</i><b>Тепловий насос</b></span>
+            <span data-m="cool" class="l" style="left:55%;top:15.7%"><i>2</i><b>Блоки VRF</b></span>
+            <span data-m="vent" style="left:64.4%;top:13.8%"><i>3</i><b>Рекуператори</b></span>
+            <span data-m="micro" style="left:74%;top:78.7%"><i>4</i><b>Завіси</b></span>
+            <span data-m="park" style="left:54.8%;top:81.2%"><i>5</i><b>Паркінг</b></span>
+          </div>
+          <p class="now" aria-hidden="true"><b></b></p>
+          <p class="name">ЖК White Lines, Київ · розріз</p>
+        </div>
+      </div>
+      <div class="panel" id="dial">
+        <p class="live-w" id="live-w"><i></i><span>Дізнаємось погоду в Києві…</span><button type="button" id="now-btn" hidden>Повернути «зараз»</button></p>
+        <div class="hud">
+          <div class="out"><small>Надворі</small><b><span id="t-out">−5</span>°</b></div>
+          <div class="in"><small>У квартирах</small><b>+22°</b></div>
+        </div>
+        <input type="range" id="t" min="-20" max="40" step="1" value="-5" aria-label="Температура надворі">
+        <div class="scale"><span>−20°</span><span>0°</span><span>+20°</span><span>+40°</span></div>
+        <p class="say" id="say" aria-live="polite"></p>
+        <div class="sys">
+          <button type="button" data-sys="heat" class="hot"><i>1</i><div><h3>Опалення</h3><p>Тепловий насос, тепла підлога</p></div><em>вимк.</em></button>
+          <button type="button" data-sys="cool" class="cold"><i>2</i><div><h3>Кондиціювання</h3><p>VRF: блоки на даху, касети в квартирах</p></div><em>вимк.</em></button>
+          <button type="button" data-sys="vent" class="air"><i>3</i><div><h3>Вентиляція</h3><p>Приплив і витяжка з рекуперацією тепла</p></div><em>вимк.</em></button>
+          <button type="button" data-sys="micro" class="air"><i>4</i><div><h3>Мікроклімат</h3><p>Повітряні завіси, зволоження, автоматика</p></div><em>вимк.</em></button>
+          <button type="button" data-sys="park" class="air"><i>5</i><div><h3>Паркінг</h3><p>Струменеві вентилятори, витяжка вихлопних газів</p></div><em>вимк.</em></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<script src="wl.js?v=4"></script>
+<script src="app.js?v=23"></script>
+<script>
+// Current temperature in Kyiv from Open-Meteo (free, no key). The slider jumps to it; if the request fails the page cycles as before.
+const box = document.getElementById('live-w'), txt = box.querySelector('span'), btn = document.getElementById('now-btn');
+const rng = document.getElementById('t');
+let real = null;
+const sign = t => (t > 0 ? '+' : t < 0 ? '−' : '') + Math.abs(t);
+const toReal = () => { rng.value = Math.max(-20, Math.min(40, real)); rng.dispatchEvent(new Event('input')); btn.hidden = true; };
+fetch('https://api.open-meteo.com/v1/forecast?latitude=50.45&longitude=30.52&current=temperature_2m&timezone=Europe%2FKyiv')
+  .then(r => r.json()).then(d => {
+    real = Math.round(d.current.temperature_2m);
+    const at = d.current.time.slice(11, 16);
+    box.classList.add('ok');
+    txt.innerHTML = `Зараз у Києві <b>${sign(real)}°</b> · о ${at}`;
+    toReal();
+    rng.addEventListener('input', e => { if (e.isTrusted) btn.hidden = Number(rng.value) === real; });
+    document.querySelectorAll('.sys button').forEach(b => b.addEventListener('click', () => { btn.hidden = false; }));
+    btn.addEventListener('click', toReal);
+  }).catch(() => { txt.textContent = 'Погода недоступна — показуємо всі режими по черзі'; });
+</script>
+<script>if ('serviceWorker' in navigator && isSecureContext) navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' });</script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ідея 13 · Венткамера до і після — Climate Systems</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="style.css?v=24">
+<link rel="stylesheet" href="idea.css">
+<style>
+/* One room, two moments: bare concrete and the finished plant room. The handle starts by itself, then it's yours. */
+.ba { position: relative; aspect-ratio: 16 / 9; max-height: 76vh; width: 100%; overflow: hidden; user-select: none; touch-action: pan-y; background: #0b0c0d; }
+.ba img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ba .bef { filter: grayscale(1) contrast(.75) brightness(.8) blur(1.5px); }
+.ba .bef + .veil { position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(110,111,114,.35) 0 2px, transparent 2px 60px), linear-gradient(rgba(160,160,155,.55), rgba(120,120,118,.65)); mix-blend-mode: multiply; }
+.ba .aft { clip-path: inset(0 0 0 var(--x, 50%)); }
+.ba .hd { position: absolute; top: 0; bottom: 0; left: var(--x, 50%); width: 2px; margin-left: -1px; background: #fff; box-shadow: 0 0 20px rgba(0,0,0,.4); }
+.ba .hd::after { content: "⟷"; position: absolute; top: 50%; left: 50%; width: 56px; height: 56px; margin: -28px; border-radius: 50%; background: #fff; color: var(--night); display: grid; place-items: center; font-size: 20px; font-weight: 800; }
+.ba .lb { position: absolute; bottom: 16px; font-size: 12px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: #fff; background: rgba(18,19,20,.7); padding: 7px 10px; }
+.ba .lb.l { left: 16px; } .ba .lb.r { right: 16px; }
+.ba input { position: absolute; inset: 0; opacity: 0; cursor: ew-resize; width: 100%; height: 100%; margin: 0; }
+.cap { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 24px; }
+.cap b { display: block; font-size: 17px; margin-bottom: 4px; }
+.cap p { color: var(--mute); font-size: 15px; }
+.cap div:last-child { text-align: right; }
+@media (max-width: 900px) { .ba { aspect-ratio: 4 / 3; } }
+</style>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="img/icon.png">
+<meta name="theme-color" content="#121314">
+<meta name="apple-mobile-web-app-capable" content="yes">
+</head>
+<body>
+<div class="idea-bar"><div class="wrap"><a href="ideas.html"><img src="img/logo-dark-bg.svg" alt="Climate Systems"></a><nav><a class="all" href="ideas.html">Усі ідеї</a><a href="idea-12.html" aria-label="Попередня ідея">←</a><b>13 / 16</b><a href="idea-14.html" aria-label="Наступна ідея">→</a></nav><span>Ідея 13 · Венткамера до і після</span></div></div>
+
+<section>
+  <div class="wrap">
+    <div class="head">
+      <div><h2>Голий бетон — і готова венткамера</h2></div>
+      <p>Одне приміщення, два моменти: коли ми зайшли на об'єкт і коли здали. Потягніть повзунок.</p>
+    </div>
+    <div class="ba" id="ba">
+      <img class="bef" src="img/plant-room.webp" alt="Приміщення до монтажу"><span class="veil"></span>
+      <img class="aft" src="img/plant-room.webp" alt="Венткамера після монтажу">
+      <span class="hd"></span><span class="lb l">До</span><span class="lb r">Після</span>
+      <input type="range" min="0" max="100" value="50" aria-label="Межа до і після">
+    </div>
+    <div class="cap">
+      <div><b>Березень</b><p>Порожнє технічне приміщення, звірка проєкту з фактом.</p></div>
+      <div><b>Вересень</b><p>Припливні установки, автоматика, підписані траси.</p></div>
+    </div>
+    <p class="idea-note">«До» зімітовано з того ж фото. Справжня пара кадрів — з одного об'єкта компанії, з однієї точки.</p>
+  </div>
+</section>
+
+<script>
+const ba = document.getElementById('ba'), rng = ba.querySelector('input');
+const set = v => { ba.style.setProperty('--x', v + '%'); rng.value = v; };
+rng.addEventListener('input', () => { touched = true; set(rng.value); });
+// a short hint: the handle sweeps once when the picture comes into view
+let touched = false;
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+new IntersectionObserver(([e], o) => {
+  if (!e.isIntersecting || still) return; o.disconnect();
+  const t0 = performance.now();
+  (function f(t) { if (touched) return; const k = Math.min(1, (t - t0) / 2400); set(50 + Math.sin(k * Math.PI * 2) * 30 * (1 - k)); if (k < 1) requestAnimationFrame(f); })(t0);
+}, { threshold: .5 }).observe(ba);
+</script>
+<script>if ('serviceWorker' in navigator && isSecureContext) navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' });</script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ідея 12 · Відео з об'єкта на першому екрані — Climate Systems</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="style.css?v=24">
+<link rel="stylesheet" href="idea.css">
+<style>
+/* First screen: a short silent loop from a real site instead of a still photo. Here the loop is imitated with three frames. */
+.vh { position: relative; height: calc(100vh - 56px); min-height: 560px; overflow: hidden; background: #0b0c0d; color: #fff; display: flex; align-items: flex-end; }
+.vh .clip { position: absolute; inset: 0; }
+.vh .clip img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.12); }
+.vh .clip img.on { opacity: 1; animation: kb 6s linear forwards; transition: opacity 1.2s; }
+@keyframes kb { from { transform: scale(1.12) translate(1%, 1%); } to { transform: scale(1.02) translate(-1%, -1%); } }
+.vh::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(18,19,20,.2), rgba(18,19,20,.15) 40%, rgba(18,19,20,.85)); }
+.vh .wrap { position: relative; z-index: 2; width: 100%; padding-bottom: clamp(40px, 7vh, 80px); }
+.vh h1 { font-size: clamp(40px, 6vw, 88px); letter-spacing: -.04em; line-height: .98; max-width: 900px; margin-bottom: 20px; }
+.vh p { font-size: 19px; color: #e6e7e8; max-width: 560px; margin-bottom: 28px; }
+.vh .meta { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; margin-top: 40px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.25); font-size: 13px; color: #c9cacc; }
+.vh .meta .rec { display: inline-flex; align-items: center; gap: 8px; }
+.vh .meta .rec::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--red); animation: blink 1.4s infinite; }
+@keyframes blink { 50% { opacity: .2; } }
+.vh .vprog { display: flex; gap: 6px; }
+.vh .vprog i { width: 40px; height: 3px; background: rgba(255,255,255,.3); position: relative; overflow: hidden; }
+.vh .vprog i.on::after { content: ""; position: absolute; inset: 0; background: #fff; transform-origin: left; animation: pr 6s linear forwards; }
+@keyframes pr { from { transform: scaleX(0); } }
+.vh .pause { all: unset; cursor: pointer; font-weight: 700; color: #fff; }
+.vh .pause:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) { .vh .clip img.on { animation: none; transform: none; } }
+</style>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="img/icon.png">
+<meta name="theme-color" content="#121314">
+<meta name="apple-mobile-web-app-capable" content="yes">
+</head>
+<body>
+<div class="idea-bar"><div class="wrap"><a href="ideas.html"><img src="img/logo-dark-bg.svg" alt="Climate Systems"></a><nav><a class="all" href="ideas.html">Усі ідеї</a><a href="idea-11.html" aria-label="Попередня ідея">←</a><b>12 / 16</b><a href="idea-13.html" aria-label="Наступна ідея">→</a></nav><span>Ідея 12 · Відео з об'єкта на першому екрані</span></div></div>
+
+<header class="vh">
+  <div class="clip" id="clip">
+    <img src="img/crane.webp" alt="" class="on"><img src="img/lift.webp" alt=""><img src="img/plant-room.webp" alt="">
+  </div>
+  <div class="wrap">
+    <h1>Інженерні системи для складних об'єктів</h1>
+    <p>Вентиляція, кондиціювання, опалення й сервіс — від проєкту до обслуговування. Київ, з 2007 року.</p>
+    <a class="btn" href="ideas.html">Обговорити об'єкт <span aria-hidden="true">→</span></a>
+    <div class="meta">
+      <span class="rec" id="cap">Монтаж обладнання на дах · ЖК, Київ</span>
+      <span class="vprog" id="prog"><i class="on"></i><i></i><i></i></span>
+      <button class="pause" id="pause" type="button">❚❚ Пауза</button>
+    </div>
+  </div>
+</header>
+<div class="wrap"><p class="idea-note">Тут три фото імітують відео. На сайті — справжній ролик 15–20 секунд без звуку, знятий на телефон під час монтажу: кран, бригада у формі, запуск установки.</p></div>
+
+<script>
+const imgs = [...document.querySelectorAll('#clip img')], bars = [...document.querySelectorAll('#prog i')];
+const caps = ['Монтаж обладнання на дах · ЖК, Київ', 'Підйом припливної установки · ТРЦ', 'Венткамера після пусконалагодження'];
+let k = 0, timer, paused = false;
+const go = () => {
+  imgs[k].classList.remove('on'); bars[k].classList.remove('on');
+  k = (k + 1) % imgs.length;
+  void imgs[k].offsetWidth; imgs[k].classList.add('on'); bars[k].classList.add('on');
+  document.getElementById('cap').textContent = caps[k];
+};
+const start = () => { timer = setInterval(go, 6000); };
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) start();
+document.getElementById('pause').addEventListener('click', e => {
+  paused = !paused; e.currentTarget.textContent = paused ? '▶ Відтворити' : '❚❚ Пауза';
+  document.querySelectorAll('#clip img, #prog i').forEach(el => el.style.animationPlayState = paused ? 'paused' : 'running');
+  paused ? clearInterval(timer) : start();
+});
+</script>
+<script>if ('serviceWorker' in navigator && isSecureContext) navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' });</script>
+</body>
+</html>

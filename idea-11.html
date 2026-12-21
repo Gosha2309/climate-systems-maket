@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ідея 11 · Розріз будинку — Climate Systems</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="style.css?v=24">
+<link rel="stylesheet" href="idea.css">
+<style>
+/* A residential tower drawn in section. Point at a level: it lights up and the side tells what works there. */
+.cutx { background: var(--night); color: #fff; }
+.cutx .head p { color: #9c9da0; }
+.cutg { display: grid; grid-template-columns: 1.3fr 1fr; gap: clamp(28px, 5vw, 72px); align-items: center; }
+#bld { width: 100%; height: auto; display: block; }
+#bld .z { cursor: pointer; }
+#bld .z rect.hit { fill: transparent; }
+#bld .z .body { transition: fill .4s, stroke .4s; }
+#bld .z.on .body { fill: #25272a; stroke: #fff; }
+#bld .z .sys { opacity: .25; transition: opacity .4s; }
+#bld .z.on .sys { opacity: 1; }
+#bld .lab { font: 700 12px Inter, sans-serif; fill: #6e6f72; letter-spacing: .12em; text-transform: uppercase; transition: fill .4s; }
+#bld .z.on .lab { fill: #fff; }
+.fl { stroke-dasharray: 6 8; animation: run 1.4s linear infinite; }
+@keyframes run { to { stroke-dashoffset: -28; } }
+.zinfo small { font-size: 12px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: #8a8b8e; }
+.zinfo h3 { font-size: clamp(28px, 3vw, 40px); letter-spacing: -.02em; margin: 8px 0 14px; }
+.zinfo p { color: #c9cacc; font-size: 16px; margin-bottom: 18px; }
+.zinfo ul { list-style: none; display: grid; gap: 10px; }
+.zinfo li { display: flex; gap: 12px; align-items: center; font-size: 15px; }
+.zinfo li i { width: 22px; height: 3px; flex: none; }
+.zbtn { display: none; }
+@media (max-width: 900px) {
+  .cutg { grid-template-columns: 1fr; }
+  .zbtn { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .zbtn button { all: unset; cursor: pointer; padding: 9px 14px; border: 1px solid #3a3b3e; font-size: 14px; font-weight: 700; }
+  .zbtn button[aria-pressed="true"] { background: #fff; color: var(--night); }
+}
+@media (prefers-reduced-motion: reduce) { .fl { animation: none; } }
+</style>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="img/icon.png">
+<meta name="theme-color" content="#121314">
+<meta name="apple-mobile-web-app-capable" content="yes">
+</head>
+<body>
+<div class="idea-bar"><div class="wrap"><a href="ideas.html"><img src="img/logo-dark-bg.svg" alt="Climate Systems"></a><nav><a class="all" href="ideas.html">Усі ідеї</a><a href="idea-10.html" aria-label="Попередня ідея">←</a><b>11 / 16</b><a href="idea-12.html" aria-label="Наступна ідея">→</a></nav><span>Ідея 11 · Розріз будинку</span></div></div>
+
+<section class="cutx">
+  <div class="wrap">
+    <div class="head">
+      <div><h2>Що працює в житловому комплексі</h2></div>
+      <p>Наведіть на дах, квартири, стилобат або паркінг — і побачите, які системи там змонтовано.</p>
+    </div>
+    <div class="zbtn" id="zbtn"></div>
+    <div class="cutg">
+      <svg id="bld" viewBox="0 0 600 560" role="img" aria-label="Житловий будинок у розрізі"></svg>
+      <div class="zinfo"><small id="zs"></small><h3 id="zh"></h3><p id="zp"></p><ul id="zl"></ul></div>
+    </div>
+    <p class="idea-note" style="color:#8a8b8e">Розріз намальовано кодом у фірмових кольорах. Можна зробити окремо для ТРЦ, офісу й заводу.</p>
+  </div>
+</section>
+
+<script>
+const C = { warm: '#d0020c', cool: '#1ca2fa', air: '#c9cacc', smoke: '#f2a33a' };
+const Z = [
+  { id: 'roof', n: 'Дах', y: 40, h: 50, s: 'Рівень 25', p: 'Тут стоїть головне обладнання: його видно лише з вертольота, а працює воно на весь будинок.', l: [['cool', 'Чилери й зовнішні блоки'], ['air', 'Припливно-витяжні установки'], ['smoke', 'Вентилятори димовидалення']] },
+  { id: 'flats', n: 'Квартири', y: 90, h: 260, s: 'Рівні 3–24', p: 'Свіже повітря без протягів і шуму, тепло й холод у кожній кімнаті окремо.', l: [['air', 'Вентиляція з рекуперацією'], ['cool', 'Кондиціювання'], ['warm', 'Опалення й тепла підлога']] },
+  { id: 'podium', n: 'Стилобат', y: 350, h: 90, s: 'Рівні 1–2', p: 'Магазини, кафе, лобі — інший графік і інше навантаження, ніж у квартирах.', l: [['air', 'Вентиляція комерційних приміщень'], ['cool', 'Кондиціювання'], ['warm', 'Повітряні завіси на входах']] },
+  { id: 'park', n: 'Паркінг', y: 440, h: 100, s: 'Рівні −1…−2', p: 'Повітря, якого не помічаєш, і захист на випадок пожежі.', l: [['air', 'Вентиляція паркінгу з датчиками CO'], ['smoke', 'Протидимний захист'], ['warm', 'Обігрів рамп']] },
+];
+const svg = document.getElementById('bld');
+let h = `<rect x="0" y="440" width="600" height="120" fill="#0d0e0f"/><line x1="0" y1="440" x2="600" y2="440" stroke="#4a4b4e" stroke-width="2"/>`;
+Z.forEach(z => {
+  const x = z.id === 'podium' || z.id === 'park' ? 60 : 170, w = z.id === 'podium' || z.id === 'park' ? 420 : 200;
+  let g = `<g class="z" data-id="${z.id}"><rect class="body" x="${x}" y="${z.y}" width="${w}" height="${z.h - 4}" fill="#1b1c1e" stroke="#2c2d30" stroke-width="1.5"/>`;
+  if (z.id === 'flats') for (let i = 0; i < 10; i++) g += `<line x1="${x}" y1="${z.y + i * 26}" x2="${x + w}" y2="${z.y + i * 26}" stroke="#2c2d30"/>` + [0, 1, 2, 3].map(k => `<rect x="${x + 14 + k * 48}" y="${z.y + i * 26 + 6}" width="26" height="14" fill="${(i + k) % 4 ? '#2a2b2e' : '#e9d9a8'}" opacity="${(i + k) % 4 ? 1 : .5}"/>`).join('');
+  if (z.id === 'roof') g += `<rect x="190" y="${z.y + 14}" width="60" height="26" fill="#2c2d30"/><circle cx="220" cy="${z.y + 27}" r="8" fill="none" stroke="#a7a8aa"/><rect x="270" y="${z.y + 14}" width="80" height="26" fill="#2c2d30"/>`;
+  if (z.id === 'park') g += [0, 1, 2, 3, 4].map(k => `<rect x="${90 + k * 76}" y="${z.y + 56}" width="44" height="22" rx="4" fill="#2a2b2e"/>`).join('');
+  // systems running through the level
+  g += `<g class="sys">`;
+  z.l.forEach(([c], i) => {
+    const yy = z.y + 14 + i * Math.max(10, (z.h - 28) / Math.max(1, z.l.length));
+    g += `<path class="fl" d="M${x + 8} ${yy}H${x + w - 8}" stroke="${C[c]}" stroke-width="2.5" fill="none"/>`;
+  });
+  g += `</g><text class="lab" x="${x + w + 14}" y="${z.y + z.h / 2 + 4}">${z.n}</text><rect class="hit" x="0" y="${z.y}" width="600" height="${z.h}"/></g>`;
+  h += g;
+});
+h += `<path class="fl" d="M380 40V540" stroke="${C.cool}" stroke-width="3" fill="none" opacity=".7"/><path class="fl" d="M392 540V40" stroke="${C.warm}" stroke-width="3" fill="none" opacity=".7"/>`;
+svg.innerHTML = h;
+const zb = document.getElementById('zbtn');
+Z.forEach(z => { const b = document.createElement('button'); b.type = 'button'; b.textContent = z.n; b.dataset.id = z.id; b.addEventListener('click', () => pick(z.id)); zb.append(b); });
+function pick(id) {
+  const z = Z.find(q => q.id === id);
+  svg.querySelectorAll('.z').forEach(g => g.classList.toggle('on', g.dataset.id === id));
+  zb.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === id));
+  document.getElementById('zs').textContent = z.s; document.getElementById('zh').textContent = z.n; document.getElementById('zp').textContent = z.p;
+  document.getElementById('zl').innerHTML = z.l.map(([c, s]) => `<li><i style="background:${C[c]}"></i>${s}</li>`).join('');
+}
+svg.querySelectorAll('.z').forEach(g => { g.addEventListener('mouseenter', () => pick(g.dataset.id)); g.addEventListener('click', () => pick(g.dataset.id)); });
+pick('flats');
+</script>
+<script>if ('serviceWorker' in navigator && isSecureContext) navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' });</script>
+</body>
+</html>

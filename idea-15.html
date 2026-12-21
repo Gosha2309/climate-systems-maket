@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ідея 15 · Звук тиші — Climate Systems</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="style.css?v=24">
+<link rel="stylesheet" href="idea.css">
+<style>
+/* Good ventilation is the one you don't hear. Pick a room: the wave calms down to its noise limit, the scale shows what that sounds like. */
+.quiet { background: var(--night); color: #fff; }
+.quiet .head p { color: #9c9da0; }
+.rooms { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 40px; }
+.rooms button { all: unset; cursor: pointer; font-size: 15px; font-weight: 700; padding: 12px 18px; border: 1px solid #3a3b3e; color: #c9cacc; transition: .3s; }
+.rooms button[aria-pressed="true"] { background: #fff; border-color: #fff; color: var(--night); }
+.rooms button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.qst { display: grid; grid-template-columns: 1fr 1.4fr; gap: clamp(32px, 5vw, 80px); align-items: center; }
+.db { font-size: clamp(88px, 11vw, 168px); font-weight: 800; letter-spacing: -.06em; line-height: .85; font-variant-numeric: tabular-nums; }
+.db small { font-size: .28em; letter-spacing: 0; color: #8a8b8e; margin-left: 10px; }
+.like { font-size: 22px; margin: 22px 0 8px; }
+.why { font-size: 15px; color: #9c9da0; max-width: 420px; }
+.listen { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; margin-top: 28px; font-weight: 700; font-size: 15px; padding: 12px 18px; border: 1px solid #4a4b4e; }
+.listen[aria-pressed="true"] { border-color: var(--blue); color: var(--blue); }
+.listen:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+#wave { width: 100%; height: 260px; display: block; }
+/* the scale: numbers above the line, a notch through it, the comparison below */
+.dbs { padding: 0 44px; margin-top: 18px; }
+.dbt { position: relative; height: 96px; }
+.dbt .ln { position: absolute; left: 0; right: 0; top: 34px; height: 4px; border-radius: 2px; background: linear-gradient(90deg, var(--blue), #a7a8aa 45%, var(--red)); }
+.dbt .tk { position: absolute; top: 0; width: 88px; margin-left: -44px; text-align: center; font-size: 12px; color: #8a8b8e; }
+.dbt .tk b { display: block; height: 22px; font-size: 13px; color: #c9cacc; }
+.dbt .tk i { display: block; width: 1px; height: 16px; margin: 0 auto; background: #5a5b5e; }
+.dbt .tk span { display: block; margin-top: 10px; line-height: 1.25; }
+.dbt .needle { position: absolute; top: 22px; width: 28px; height: 28px; margin-left: -14px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 8px rgba(255,255,255,.12); transition: left .9s var(--ease); }
+@media (max-width: 900px) {
+  .qst { grid-template-columns: 1fr; }
+  #wave { height: 180px; }
+  .dbs { padding: 0 30px; }
+  .dbt .tk { width: 60px; margin-left: -30px; font-size: 11px; }
+  .dbt .tk.opt { display: none; }
+}
+</style>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="img/icon.png">
+<meta name="theme-color" content="#121314">
+<meta name="apple-mobile-web-app-capable" content="yes">
+</head>
+<body>
+<div class="idea-bar"><div class="wrap"><a href="ideas.html"><img src="img/logo-dark-bg.svg" alt="Climate Systems"></a><nav><a class="all" href="ideas.html">Усі ідеї</a><a href="idea-14.html" aria-label="Попередня ідея">←</a><b>15 / 16</b><a href="idea-16.html" aria-label="Наступна ідея">→</a></nav><span>Ідея 15 · Звук тиші</span></div></div>
+
+<section class="quiet">
+  <div class="wrap">
+    <div class="head">
+      <div><h2>Хороша вентиляція — та, якої не чути</h2></div>
+      <p>Шум від систем нормується для кожного приміщення. Ми підбираємо обладнання й швидкість повітря так, щоб вкластися в норму.</p>
+    </div>
+    <div class="rooms" role="group" aria-label="Приміщення">
+      <button type="button" data-db="30" data-like="Як шепіт поруч" data-why="Спальня вночі — найсуворіша норма. Тому тихі установки, глушники й низька швидкість повітря в каналах.">Спальня вночі</button>
+      <button type="button" data-db="40" data-like="Як тиха бібліотека" data-why="Житлова кімната вдень. Систему не чути за звичайними звуками квартири.">Квартира вдень</button>
+      <button type="button" data-db="50" data-like="Як негучна розмова" data-why="Офіс: робочий фон, у якому спокійно говорити по телефону.">Офіс</button>
+      <button type="button" data-db="60" data-like="Як жвава розмова" data-why="Торговельний зал: великі об'єми повітря, але покупці шуму систем не помічають.">Торговельний центр</button>
+      <button type="button" data-db="80" data-like="Як вулиця з транспортом" data-why="Венткамера: тут працює обладнання. Наше завдання — щоб цей шум лишився за її стінами.">Венткамера</button>
+    </div>
+    <div class="qst">
+      <div>
+        <div class="db"><span id="db">30</span><small>дБА</small></div>
+        <p class="like" id="like">Як шепіт поруч</p>
+        <p class="why" id="why"></p>
+        <button class="listen" id="listen" type="button" aria-pressed="false">▶ Послухати різницю</button>
+      </div>
+      <div>
+        <canvas id="wave" aria-hidden="true"></canvas>
+        <div class="dbs" id="scale"><div class="dbt">
+          <div class="ln"></div>
+          <div class="tk opt" style="left:0.00%"><b>20</b><i></i><span>шелест листя</span></div>
+          <div class="tk" style="left:16.67%"><b>30</b><i></i><span>шепіт</span></div>
+          <div class="tk opt" style="left:33.33%"><b>40</b><i></i><span>бібліотека</span></div>
+          <div class="tk" style="left:50.00%"><b>50</b><i></i><span>розмова</span></div>
+          <div class="tk opt" style="left:66.67%"><b>60</b><i></i><span>кафе</span></div>
+          <div class="tk opt" style="left:83.33%"><b>70</b><i></i><span>пилосос</span></div>
+          <div class="tk" style="left:100.00%"><b>80</b><i></i><span>вулиця</span></div>
+          <div class="needle" id="needle"></div>
+        </div>
+        </div>
+      </div>
+    </div>
+    <p class="idea-note" style="color:#8a8b8e">Рівні — орієнтовні норми; точні цифри для кожного типу приміщення підтвердять інженери компанії. Кнопка «Послухати» відтворює шум відповідної гучності.</p>
+  </div>
+</section>
+
+<script>
+const btns = [...document.querySelectorAll('.rooms button')];
+const dbEl = document.getElementById('db'), like = document.getElementById('like'), why = document.getElementById('why'), needle = document.getElementById('needle');
+let target = 30, shown = 30, ctx, gain;
+function pick(b) {
+  btns.forEach(x => x.setAttribute('aria-pressed', x === b));
+  target = +b.dataset.db; like.textContent = b.dataset.like; why.textContent = b.dataset.why;
+  needle.style.left = ((target - 20) / 60 * 100) + '%';
+  if (gain) gain.gain.setTargetAtTime(vol(target), ctx.currentTime, .3);
+}
+btns.forEach(b => b.addEventListener('click', () => pick(b)));
+pick(btns[0]);
+
+// the wave: calm at 30 dB, nervous at 80
+const cv = document.getElementById('wave'), x = cv.getContext('2d');
+const fit = () => { cv.width = cv.clientWidth * devicePixelRatio; cv.height = cv.clientHeight * devicePixelRatio; };
+fit(); addEventListener('resize', fit);
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let t = 0;
+(function draw() {
+  shown += (target - shown) * .06; dbEl.textContent = Math.round(shown);
+  const a = Math.pow((shown - 20) / 60, 1.6);           // loudness to wave height
+  const W = cv.width, Hh = cv.height, mid = Hh / 2;
+  x.clearRect(0, 0, W, Hh);
+  const g = x.createLinearGradient(0, 0, W, 0);
+  g.addColorStop(0, '#1ca2fa'); g.addColorStop(1, a > .5 ? '#d0020c' : '#a7a8aa');
+  for (let layer = 0; layer < 3; layer++) {
+    x.beginPath();
+    for (let i = 0; i <= W; i += 4) {
+      const u = i / W, env = Math.sin(Math.PI * u);
+      const y = mid + env * (Hh * .42) * (.04 + a) * (Math.sin(u * 22 + t * (1 + a * 3) + layer) * .6 + Math.sin(u * 57 - t * 2 * (1 + a * 4) + layer * 2) * .4 * a);
+      i ? x.lineTo(i, y) : x.moveTo(i, y);
+    }
+    x.strokeStyle = g; x.globalAlpha = [1, .45, .2][layer]; x.lineWidth = (layer ? 1.2 : 2.2) * devicePixelRatio; x.stroke();
+  }
+  x.globalAlpha = 1;
+  if (!still) t += .03;
+  requestAnimationFrame(draw);
+})();
+
+// "Listen": brown noise, volume follows the chosen level (only on click)
+const vol = db => Math.pow(10, (db - 80) / 20) * .5;
+document.getElementById('listen').addEventListener('click', e => {
+  const b = e.currentTarget;
+  if (!ctx) {
+    ctx = new AudioContext();
+    const buf = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate), d = buf.getChannelData(0);
+    let last = 0; for (let i = 0; i < d.length; i++) { last = (last + .02 * (Math.random() * 2 - 1)) / 1.02; d[i] = last * 3.5; }
+    const src = ctx.createBufferSource(); src.buffer = buf; src.loop = true;
+    gain = ctx.createGain(); gain.gain.value = vol(target);
+    src.connect(gain).connect(ctx.destination); src.start();
+    b.setAttribute('aria-pressed', true); b.textContent = '■ Вимкнути звук'; return;
+  }
+  if (ctx.state === 'running') { ctx.suspend(); b.setAttribute('aria-pressed', false); b.textContent = '▶ Послухати різницю'; }
+  else { ctx.resume(); b.setAttribute('aria-pressed', true); b.textContent = '■ Вимкнути звук'; }
+});
+</script>
+<script>if ('serviceWorker' in navigator && isSecureContext) navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' });</script>
+</body>
+</html>
