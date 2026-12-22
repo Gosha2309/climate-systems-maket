@@ -9,11 +9,9 @@ $$('[data-open]').forEach(el => {
   io.observe(el);
 });
 
-// photos drift inside their frames; a covered project screen steps back
+// photos drift inside their frames
 if (window.gsap && window.ScrollTrigger && !still) {
   $$('[data-drift]').forEach(i => gsap.fromTo(i, { yPercent: -6 }, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: i.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } }));
-  const arts = $$('.stack article');
-  arts.forEach((a, i) => { if (arts[i + 1]) gsap.to(a.querySelector('.im'), { scale: 1.12, opacity: .35, ease: 'none', scrollTrigger: { trigger: arts[i + 1], start: 'top bottom', end: 'top top', scrub: true } }); });
   addEventListener('load', () => ScrollTrigger.refresh());
 }
 
@@ -25,13 +23,6 @@ if (lines.length && matchMedia('(hover: none)').matches) {
   const mid = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && line(lines.indexOf(e.target))), { rootMargin: '-45% 0px -45% 0px' });
   lines.forEach(l => mid.observe(l));
 }
-
-// systems: one panel is open
-$$('.sysx').forEach(box => {
-  const bs = $$('button', box);
-  const open = b => bs.forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-expanded', x === b); });
-  bs.forEach(b => { b.addEventListener('click', () => open(b)); if (matchMedia('(hover: hover)').matches) b.addEventListener('pointerenter', () => open(b)); b.addEventListener('focus', () => open(b)); });
-});
 
 // reasons: each has its own photo behind
 const why = $$('.why li'), whyBg = $$('.why .bg img');
@@ -86,17 +77,20 @@ if (grid) {
   const pick = f => {
     if (!chips.some(c => c.dataset.f === f)) f = 'all';
     chips.forEach(c => c.setAttribute('aria-pressed', c.dataset.f === f));
-    const all = $$('.card', grid); let n = 0;
-    all.forEach(a => { a.hidden = f !== 'all' && a.dataset.c !== f; if (!a.hidden) n++; });
-    // hidden cards would break the 2–3 rhythm, so shown ones go first
-    all.sort((a, b) => a.hidden - b.hidden).forEach(a => grid.append(a));
-    grid.classList.toggle('few', n <= 4);
+    const all = $$('.card', grid), seen = [];
+    all.forEach(a => { a.hidden = f !== 'all' && a.dataset.c !== f; if (!a.hidden) seen.push(a); });
+    // rows of three; the first rows hold two, so that the last row is always full
+    const pairs = seen.length === 1 ? 0 : [0, 4, 2][seen.length % 3];
+    seen.forEach((a, i) => {
+      a.classList.toggle('w6', seen.length === 1); a.classList.toggle('w3', i < pairs);
+      a.classList.toggle('l', i < pairs ? i % 2 === 0 : (i - pairs) % 3 === 0);
+    });
     window.ScrollTrigger && ScrollTrigger.refresh();
   };
-  const order = $$('.card', grid);
-  chips.forEach(c => c.addEventListener('click', () => { order.forEach(a => grid.append(a)); pick(c.dataset.f); }));
+  chips.forEach(c => c.addEventListener('click', () => pick(c.dataset.f)));
   const q = new URLSearchParams(location.search).get('c');
-  if (q) { pick(q); addEventListener('load', () => document.querySelector('.chips').scrollIntoView({ block: 'start' })); }
+  pick(q || 'all');
+  if (q) { addEventListener('load', () => document.querySelector('.chips').scrollIntoView({ block: 'start' })); }
 }
 
 // weather in Kyiv sets the drawing; without it the drawing runs through all modes by itself
@@ -108,6 +102,10 @@ if (nowB && rng) fetch('https://api.open-meteo.com/v1/forecast?latitude=50.45&lo
     rng.addEventListener('input', () => { nowB.textContent = Number(rng.value) === t ? `Зараз у Києві ${deg}` : `Повернути погоду в Києві: ${deg}`; });
     nowB.hidden = false; nowB.addEventListener('click', show); show();
   }).catch(() => {});
+
+// service switcher: on a narrow screen the open service is in view
+const tab = document.querySelector('.tabs [aria-current]');
+if (tab) { const box = tab.closest('.tabs'); box.scrollLeft = tab.offsetLeft - parseFloat(getComputedStyle(tab.parentElement).paddingLeft); }
 
 // mockup form: nothing is sent
 $$('.form').forEach(f => f.addEventListener('submit', e => { e.preventDefault(); f.classList.add('sent'); }));

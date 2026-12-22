@@ -1,6 +1,12 @@
-{
+// The map library is heavy, so it is fetched only when the map is near the screen
+const css = document.createElement('link'), lib = document.createElement('script');
+css.rel = 'stylesheet'; css.href = 'https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css';
+lib.src = 'https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js'; lib.onload = start;
+new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { o.disconnect(); document.head.append(css, lib); } }, { rootMargin: '1200px 0px' }).observe(document.getElementById('map'));
+
+function start() {
 // Objects from the reference list on a calm map of Kyiv; choosing one flies to it in 3D
-// c: 0 office, 1 residential, 2 retail and sport. p: [lat, lng] from the addresses in the reference letter
+// c: 0 office, 1 residential, 2 commercial. p: [lat, lng] from the addresses in the reference letter
 const objs = [
   { n: 'Офіс Climate Systems', t: 'Наш офіс', a: 'вул. Шолуденка, 1А', c: 0, p: [50.45123, 30.47677] },
   { s: 'project', n: 'ЖК White Lines', t: 'Житловий комплекс', a: 'Голосіївський просп., 76', w: 'Опалення, кондиціювання, вентиляція', c: 1, p: [50.39627, 30.50840], img: 'whitelines.webp', pos: '50% 30%' },
