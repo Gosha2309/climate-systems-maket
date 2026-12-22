@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Послуги: Climate Systems</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&display=swap&subset=cyrillic">
+<link rel="stylesheet" href="style.css?v=13">
+<script>
+  // background variant, chosen in the corner (mockup only)
+  document.documentElement.dataset.bg = new URLSearchParams(location.search).get('bg') || localStorage.getItem('cs-bg') || 'mix';
+  // motion only when it is allowed; if the library never arrives, the page shows as is
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.documentElement.classList.add('js');
+    setTimeout(() => { if (!window.gsap) document.documentElement.classList.remove('js'); }, 2500);
+  }
+</script>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <a class="logo" href="index.html"><img class="lw" src="img/logo-dark-bg.svg" alt="Climate Systems"><img class="lc" src="img/logo.svg" alt=""></a>
+  <nav class="nav" aria-label="Головне меню"><a href="index.html">Головна</a><a href="services.html" aria-current=page>Послуги</a><a href="projects.html">Проєкти</a><a href="company.html">Компанія</a><a href="contacts.html">Контакти</a></nav>
+  <a class="tel" href="contacts.html">+38 0XX XXX XX XX</a>
+  <button class="menu" aria-label="Меню" aria-expanded="false"><i></i></button>
+</div></header>
+<main>
+<section class="shot ph-head"><div class="bg"><img src="ph/duct-shop.webp" alt="" decoding="async"></div>
+  <div class="wrap"><div><h1>Послуги</h1></div><p>Продаємо обладнання й матеріали, реалізуємо комплексні проєкти під ключ, обслуговуємо інженерні системи.</p></div></section><section class="half soft" id="supply"><div class="pic " data-open><img src="ph/equip.webp" alt="" loading="lazy" decoding="async" data-drift></div>
+  <div class="txt"><h2 data-rise>Продаж обладнання й матеріалів</h2><p>Підбираємо, комплектуємо й постачаємо обладнання для інженерних систем будівлі. Допомагаємо порівняти варіанти за потужністю, енергоефективністю й вартістю.</p><ul class="list2"><li>Вентиляційні установки</li><li>Кондиціонери й VRF</li><li>Чилери й фанкойли</li><li>Теплові насоси</li><li>Повітроводи</li><li>Автоматика</li></ul><div class="btns"><a class="btn g" href="#start">Обговорити проєкт <span aria-hidden="true">→</span></a></div></div></section><section class="half flip tone" id="turnkey"><div class="pic " data-open><img src="ph/turnkey.webp" alt="" loading="lazy" decoding="async" data-drift></div>
+  <div class="txt"><h2 data-rise>Комплексні проєкти під ключ</h2><p>Беремо на себе всі інженерні системи клімату: від проєкту до сервісу. Замовник працює з одним підрядником, який відповідає за результат.</p><ul class="list2"><li>Проєктування</li><li>Постачання</li><li>Монтаж</li><li>Пусконалагодження</li><li>Сервісне обслуговування</li></ul><div class="btns"><a class="btn g" href="#start">Обговорити проєкт <span aria-hidden="true">→</span></a></div></div></section><section class="sec soft way tone" id="way"><div class="wrap"><div class="head"><h2 data-rise>Шлях проєкту</h2><p data-rise>Шість етапів після підписання договору: від креслень до сервісу.</p></div></div>
+  <ol class="trail" tabindex="0" aria-label="Етапи проєкту"><li><div class="pic "><img src="ph/plan.webp" alt="" loading="lazy" decoding="async" data-drift></div><h3>Проєктування</h3><p>Робимо заміри, розрахунки й креслення або доопрацьовуємо ваш проєкт.</p></li><li><div class="pic "><img src="ph/equip.webp" alt="" loading="lazy" decoding="async" data-drift></div><h3>Постачання</h3><p>Комплектуємо об'єкт обладнанням і матеріалами за специфікацією.</p></li><li><div class="pic "><img src="ph/mount.webp" alt="" loading="lazy" decoding="async" data-drift></div><h3>Монтаж</h3><p>Монтуємо системи за проєктом і приймаємо роботи поетапно.</p></li><li><div class="pic "><img src="ph/gauge.webp" alt="" loading="lazy" decoding="async" data-drift></div><h3>Пусконалагодження</h3><p>Запускаємо обладнання, налаштовуємо режими й перевіряємо кожну систему.</p></li><li><div class="pic "><img src="ph/turnkey.webp" alt="" loading="lazy" decoding="async" data-drift></div><h3>Здача об'єкта</h3><p>Передаємо системи та виконавчу документацію.</p></li><li><div class="pic "><img src="ph/rooftop.webp" alt="" loading="lazy" decoding="async" style="object-position:14% 50%" data-drift></div><h3>Сервіс</h3><p>Обслуговуємо системи за договором.</p></li></ol>
+  <div class="wrap pipe"><div><i></i></div><button type="button" aria-label="Назад" disabled>←</button><button type="button" aria-label="Далі">→</button></div></section><section class="sec" style="padding-bottom:clamp(36px,4.4vw,64px)"><div class="wrap"><div class="head" style="margin:0"><h2 data-rise>Окремі послуги</h2><p data-rise>Кожен етап можна замовити окремо.</p></div></div></section><section class="half soft" id="consulting"><div class="pic " data-open><img src="ph/consult.webp" alt="" loading="lazy" decoding="async" data-drift><span class="ex">фото-приклад</span></div>
+  <div class="txt"><h2 data-rise>Консалтинг</h2><p>Підбираємо рішення під будівлю й бюджет, оцінюємо строки та вартість.</p><ul class="list2"><li>Аналіз потреб і вихідних даних</li><li>Порівняння варіантів систем</li><li>Попередня оцінка бюджету</li><li>Рекомендації щодо обладнання</li></ul></div></section><section class="half flip tone" id="design"><div class="pic " data-open><img src="ph/draw.webp" alt="" loading="lazy" decoding="async" data-drift><span class="ex">фото-приклад</span></div>
+  <div class="txt"><h2 data-rise>Проєктування</h2><p>Розрахунки, креслення й специфікації всіх інженерних систем будівлі.</p><ul class="list2"><li>Теплотехнічні розрахунки</li><li>Креслення та специфікації</li><li>Узгодження із суміжними розділами</li><li>Коригування проєкту під фактичні умови</li></ul></div></section><section class="half soft" id="install"><div class="pic " data-open><img src="ph/mount.webp" alt="" loading="lazy" decoding="async" data-drift><span class="ex">фото-приклад</span></div>
+  <div class="txt"><h2 data-rise>Монтаж</h2><p>Власні бригади монтують системи за проєктом і ведуть виконавчу документацію.</p><ul class="list2"><li>Заміри й комплектація</li><li>Монтаж систем за проєктом</li><li>Координація із суміжниками</li><li>Виконавчі схеми</li></ul></div></section><section class="half flip tone" id="launch"><div class="pic " data-open><img src="ph/gauge.webp" alt="" loading="lazy" decoding="async" data-drift><span class="ex">фото-приклад</span></div>
+  <div class="txt"><h2 data-rise>Пусконалагоджу&shy;вальні роботи</h2><p>Запускаємо обладнання, налаштовуємо режими, перевіряємо витрати повітря й температуру.</p><ul class="list2"><li>Пробний запуск</li><li>Балансування систем</li><li>Налаштування автоматики</li><li>Перевірка працездатності</li></ul></div></section><section class="half soft" id="service"><div class="pic " data-open><img src="ph/rooftop.webp" alt="" loading="lazy" decoding="async" data-drift><span class="ex">фото-приклад</span></div>
+  <div class="txt"><h2 data-rise>Сервісне обслуговування</h2><p>Планове обслуговування, чистка, діагностика й ремонт за договором.</p><ul class="list2"><li>Планове обслуговування</li><li>Чистка й дезінфекція</li><li>Діагностика та ремонт</li><li>Договір на обслуговування</li></ul></div></section><section class="half flip tone" id="audit"><div class="pic " data-open><img src="ph/steel.webp" alt="" loading="lazy" decoding="async" data-drift><span class="ex">фото-приклад</span></div>
+  <div class="txt"><h2 data-rise>Технічний аудит</h2><p>Обстежуємо наявні системи, готуємо висновок і план модернізації.</p><ul class="list2"><li>Огляд обладнання й мереж</li><li>Заміри параметрів</li><li>Технічний висновок</li><li>План модернізації</li></ul></div></section><section class="sec" style="padding-bottom:clamp(36px,4.4vw,64px)"><div class="wrap"><div class="head" style="margin:0"><h2 data-rise>Системи</h2><p data-rise>П'ять систем, які разом створюють клімат будівлі.</p></div></div></section><section><div class="sysx" role="group" aria-label="Системи"><button type="button" class=" on" aria-expanded="true"><img src="ph/ducts.webp" alt="" loading="lazy" decoding="async"><span class="in"><h3>Вентиляція</h3><p>Приплив свіжого повітря й витяжка для квартир, офісів, торговельних центрів і виробництв. Рекуперація повертає тепло.</p></span></button><button type="button" class="cold" aria-expanded="false"><img src="ph/fans.webp" alt="" loading="lazy" decoding="async"><span class="in"><h3>Кондиціювання</h3><p>Від побутових кондиціонерів до систем VRF, чилерів і фанкойлів для великих будівель.</p></span></button><button type="button" class="hot" aria-expanded="false"><img src="ph/heatpumps.webp" alt="" loading="lazy" decoding="async"><span class="in"><h3>Опалення й теплові насоси</h3><p>Енергоефективне опалення приватних будинків, житлових комплексів і комерційних будівель.</p></span></button><button type="button" class="" aria-expanded="false"><img src="ph/parking.webp" alt="" loading="lazy" decoding="async"><span class="in"><h3>Протидимний захист</h3><p>Димовидалення й підпір повітря в коридорах, сходових клітках, ліфтових шахтах і паркінгах.</p></span></button><button type="button" class="" aria-expanded="false"><img src="ph/control.webp" alt="" loading="lazy" decoding="async"><span class="in"><h3>Мікроклімат і автоматика</h3><p>Зволоження, очищення повітря й керування всіма системами будівлі з одного місця.</p></span></button></div></section><section class="shot talk" id="start"><div class="bg"><img src="ph/trails.webp" alt="" loading="lazy" decoding="async" data-drift></div>
+  <div class="wrap">
+    <div class="t"><h2 data-rise>Обговоримо ваш проєкт</h2>
+      <p data-rise>Розкажіть про об'єкт: що це за будівля, яка площа й на якому етапі роботи. Для ремонту, чистки чи обслуговування достатньо зателефонувати.</p>
+      <ul class="dl" data-rise>
+        <li><span>Телефон</span><b>+38 0XX XXX XX XX</b></li>
+        <li><span>Пошта</span><a href="mailto:office@climatesystems.ua"><b>office@climatesystems.ua</b></a></li>
+        <li><span>Адреса</span><b>Київ, вул. Шолуденка, 1А</b></li>
+        <li><span>Соцмережі</span><a href="https://www.instagram.com/climate_systems/"><b>Instagram</b></a></li>
+      </ul></div>
+    <form class="form" data-rise>
+      <h3>Залиште контакти, і ми зателефонуємо</h3>
+      <label>Ваше ім'я<input name="name" autocomplete="name" required></label>
+      <label>Телефон<input name="tel" type="tel" autocomplete="tel" required></label>
+      <label>Тип об'єкта<select name="type"><option>Житлова нерухомість</option><option>Торговельні та комерційні об'єкти</option><option>Офісна та адміністративна нерухомість</option><option>Промислові та виробничі об'єкти</option><option>Інфраструктурні та спеціалізовані об'єкти</option></select></label>
+      <label>Коротко про задачу<textarea name="msg" rows="2"></textarea></label>
+      <button class="btn g">Надіслати</button>
+      <p class="small">Макет: форма поки нічого не надсилає.</p>
+      <p class="done" role="status">Дякуємо! На готовому сайті заявка одразу потрапить до менеджера.</p>
+    </form>
+  </div></section>
+</main>
+<footer class="foot"><div class="wrap">
+  <div><img src="img/logo-dark-bg.svg" alt="Climate Systems"><p>Найкращі кліматичні рішення</p><p>Київ, вул. Шолуденка, 1А</p></div>
+  <nav aria-label="Сторінки"><a href="services.html">Послуги</a><a href="projects.html">Проєкти</a><a href="company.html">Компанія</a><a href="contacts.html">Контакти</a></nav>
+  <div><a href="contacts.html">+38 0XX XXX XX XX</a><a href="mailto:office@climatesystems.ua">office@climatesystems.ua</a><a href="https://www.instagram.com/climate_systems/">Instagram</a></div>
+  <p class="legal">© 2007–2026 Climate Systems. Макет. Фото-приклади: Unsplash; lun.ua; Wikimedia Commons: Influence Media (CC BY 4.0), Wolfmann (CC BY-SA 4.0), Tony Webster (CC BY 4.0), Los Angeles AFB (public domain). На сайті будуть фото компанії.</p>
+</div></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="app.js?v=13"></script>
+<script src="v3.js?v=13"></script>
+</body>
+</html>

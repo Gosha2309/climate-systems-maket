@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ЖК «Оранжерея»: Climate Systems</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&display=swap&subset=cyrillic">
+<link rel="stylesheet" href="style.css?v=13">
+<script>
+  // background variant, chosen in the corner (mockup only)
+  document.documentElement.dataset.bg = new URLSearchParams(location.search).get('bg') || localStorage.getItem('cs-bg') || 'mix';
+  // motion only when it is allowed; if the library never arrives, the page shows as is
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.documentElement.classList.add('js');
+    setTimeout(() => { if (!window.gsap) document.documentElement.classList.remove('js'); }, 2500);
+  }
+</script>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <a class="logo" href="index.html"><img class="lw" src="img/logo-dark-bg.svg" alt="Climate Systems"><img class="lc" src="img/logo.svg" alt=""></a>
+  <nav class="nav" aria-label="Головне меню"><a href="index.html">Головна</a><a href="services.html">Послуги</a><a href="projects.html">Проєкти</a><a href="company.html">Компанія</a><a href="contacts.html">Контакти</a></nav>
+  <a class="tel" href="contacts.html">+38 0XX XXX XX XX</a>
+  <button class="menu" aria-label="Меню" aria-expanded="false"><i></i></button>
+</div></header>
+<main>
+<section class="shot ph-head"><div class="bg"><img src="ph/flats2.webp" alt="" decoding="async"></div>
+  <span class="ex" style="top:96px;right:var(--edge)">фото-приклад</span><div class="wrap"><div><a class="crumb" href="projects.html">← Усі проєкти</a><h1>ЖК «Оранжерея»</h1></div><p>Київ, вул. Миколи Василенка, 2. Вентиляція й протидимний захист.</p></div></section>
+<section class="sec"><div class="wrap"><ul class="spec"><li><span>Тип</span><b>Житлова нерухомість</b></li><li><span>Адреса</span><b>Київ, вул. Миколи Василенка, 2</b></li><li><span>Обсяг</span><b>Будинки 2 і 3, паркінг</b></li><li><span>Рік і площа</span><b>Уточнить компанія</b></li></ul></div></section>
+<section class="half soft tone"><div class="pic " data-open><img src="ph/mount.webp" alt="" loading="lazy" decoding="async" data-drift><span class="ex">фото-приклад</span></div><div class="txt"><h2 data-rise>Що зроблено</h2><ul class="rows big"><li><h3>Вентиляція</h3><p>Приплив свіжого повітря й витяжка.</p></li><li><h3>Протидимний захист</h3><p>Димовидалення й підпір повітря для безпечної евакуації.</p></li></ul><p class="small" style="margin-top:24px">Опис робіт і фото з об'єкта надасть компанія.</p></div></section>
+<a class="shot next" href="project-naddnipryanske.html"><div class="bg"><img src="ph/tower.webp" alt="" loading="lazy" decoding="async"></div><span class="ex">фото-приклад</span><div class="wrap"><span>Наступний проєкт</span><h2>Комплекс на Наддніпрянському шосе, 2-А</h2><span class="go">Дивитися <span aria-hidden="true">→</span></span></div></a>
+</main>
+<footer class="foot"><div class="wrap">
+  <div><img src="img/logo-dark-bg.svg" alt="Climate Systems"><p>Найкращі кліматичні рішення</p><p>Київ, вул. Шолуденка, 1А</p></div>
+  <nav aria-label="Сторінки"><a href="services.html">Послуги</a><a href="projects.html">Проєкти</a><a href="company.html">Компанія</a><a href="contacts.html">Контакти</a></nav>
+  <div><a href="contacts.html">+38 0XX XXX XX XX</a><a href="mailto:office@climatesystems.ua">office@climatesystems.ua</a><a href="https://www.instagram.com/climate_systems/">Instagram</a></div>
+  <p class="legal">© 2007–2026 Climate Systems. Макет. Фото-приклади: Unsplash; lun.ua; Wikimedia Commons: Influence Media (CC BY 4.0), Wolfmann (CC BY-SA 4.0), Tony Webster (CC BY 4.0), Los Angeles AFB (public domain). На сайті будуть фото компанії.</p>
+</div></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="app.js?v=13"></script>
+<script src="v3.js?v=13"></script>
+</body>
+</html>
